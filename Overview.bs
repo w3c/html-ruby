@@ -163,7 +163,7 @@ Background and Relation to the [[HTML inline]]</h3>
 HTML Elements for Ruby</h2>
 
 	<div class=advisement>
-		This section and it subsections replace and extendent
+		This section and its subsections replace and extend
 		sections [[HTML/text-level-semantics#the-ruby-element]] through [[HTML/text-level-semantics#the-rp-element]]
 		of the [[HTML inline]].
 	</div>
@@ -304,7 +304,7 @@ The <dfn element><code>ruby</code></dfn> element</h3>
 
 			<li>
 				Text contained directly by an <{rtc}> element
-				implicity represents a [=ruby annotation unit=].
+				implicitly represents a [=ruby annotation unit=].
 		</ul>
 
 		In effect,
@@ -606,7 +606,7 @@ Markup Patterns for Multi-Character Ruby</h4>
 		In this style,
 		when an annotation is visually longer than the character it annotates,
 		surrounding text is pushed apart,
-		to make the correspondance between each character and its annotation clear.
+		to make the correspondence between each character and its annotation clear.
 
 		<figure>
 			<img src="images/joruri-s.png"
