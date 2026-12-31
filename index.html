@@ -5,9 +5,9 @@
   <title>HTML Ruby Markup Extensions</title>
   <meta content="ED" name="w3c-status">
   <link href="https://www.w3.org/StyleSheets/TR/2021/W3C-ED" rel="stylesheet">
-  <meta content="Bikeshed version e0b165ae4, updated Mon Nov 2 15:16:49 2026 -0800" name="generator">
+  <meta content="Bikeshed version b7db7e507, updated Mon Dec 21 19:47:47 2026 -0800" name="generator">
   <link href="https://www.w3.org/TR/html-ruby-extensions/" rel="canonical">
-  <meta content="263a2e2a19fe6265a103e325de1290ef3a9f0dea" name="revision">
+  <meta content="bc2910865e546cb8599b371e1430b94a0f7bde68" name="revision">
   <meta content="dark light" name="color-scheme">
   <link href="https://www.w3.org/StyleSheets/TR/2021/dark.css" media="(prefers-color-scheme: dark)" rel="stylesheet" type="text/css">
 <style>/* Boilerplate: style-autolinks */
@@ -579,150 +579,81 @@ a.self-link::before            { content: "¶"; }
 .heading > a.self-link::before { content: "§"; }
 dfn > a.self-link::before      { content: "#"; }
 </style>
-<style>/* Boilerplate: style-syntax-highlighting */
-code.highlight { padding: .1em; border-radius: .3em; }
-pre.highlight, pre > code.highlight { display: block; padding: 1em; margin: .5em 0; overflow: auto; border-radius: 0; }
+<style>/* Boilerplate: style-syntax-theme-monokai */
+/* Reference: VS Code Monokai (MIT; Monokai by Wimer Hazenberg) — https://github.com/microsoft/vscode/blob/main/extensions/theme-monokai/themes/monokai-color-theme.json */
+:root {
+  --syntax-background: light-dark(#ffffff, #272822);
+  --syntax-foreground: light-dark(#272822, #f8f8f2);
+  --syntax-comment: light-dark(#75715e, #75715e);
+  --syntax-keyword: light-dark(#c6004f, #f92672);
+  --syntax-operator: light-dark(#c6004f, #f92672);
+  --syntax-string: light-dark(#8a7b00, #e6db74);
+  --syntax-constant: light-dark(#7040b0, #ae81ff);
+  --syntax-function: light-dark(#668900, #a6e22e);
+  --syntax-type: light-dark(#007f87, #66d9ef);
+  --syntax-variable: light-dark(#272822, #f8f8f2);
+  --syntax-property: light-dark(#668900, #a6e22e);
+  --syntax-tag: light-dark(#c6004f, #f92672);
+  --syntax-selector: light-dark(#668900, #a6e22e);
+  --syntax-inserted: light-dark(#8a7b00, #e6db74);
+  --syntax-deleted: light-dark(#c6004f, #f92672);
 
-.highlight:not(.idl) { background: rgba(0, 0, 0, .03); }
-c-[a] { color: #990055 } /* Keyword.Declaration */
-c-[b] { color: #990055 } /* Keyword.Type */
-c-[c] { color: #708090 } /* Comment */
-c-[d] { color: #708090 } /* Comment.Multiline */
-c-[e] { color: #0077aa } /* Name.Attribute */
-c-[f] { color: #669900 } /* Name.Tag */
-c-[g] { color: #222222 } /* Name.Variable */
-c-[k] { color: #990055 } /* Keyword */
-c-[l] { color: #000000 } /* Literal */
-c-[m] { color: #000000 } /* Literal.Number */
-c-[n] { color: #0077aa } /* Name */
-c-[o] { color: #999999 } /* Operator */
-c-[p] { color: #999999 } /* Punctuation */
-c-[s] { color: #a67f59 } /* Literal.String */
-c-[t] { color: #a67f59 } /* Literal.String.Single */
-c-[u] { color: #a67f59 } /* Literal.String.Double */
-c-[cp] { color: #708090 } /* Comment.Preproc */
-c-[c1] { color: #708090 } /* Comment.Single */
-c-[cs] { color: #708090 } /* Comment.Special */
-c-[kc] { color: #990055 } /* Keyword.Constant */
-c-[kn] { color: #990055 } /* Keyword.Namespace */
-c-[kp] { color: #990055 } /* Keyword.Pseudo */
-c-[kr] { color: #990055 } /* Keyword.Reserved */
-c-[ld] { color: #000000 } /* Literal.Date */
-c-[nc] { color: #0077aa } /* Name.Class */
-c-[no] { color: #0077aa } /* Name.Constant */
-c-[nd] { color: #0077aa } /* Name.Decorator */
-c-[ni] { color: #0077aa } /* Name.Entity */
-c-[ne] { color: #0077aa } /* Name.Exception */
-c-[nf] { color: #0077aa } /* Name.Function */
-c-[nl] { color: #0077aa } /* Name.Label */
-c-[nn] { color: #0077aa } /* Name.Namespace */
-c-[py] { color: #0077aa } /* Name.Property */
-c-[ow] { color: #999999 } /* Operator.Word */
-c-[mb] { color: #000000 } /* Literal.Number.Bin */
-c-[mf] { color: #000000 } /* Literal.Number.Float */
-c-[mh] { color: #000000 } /* Literal.Number.Hex */
-c-[mi] { color: #000000 } /* Literal.Number.Integer */
-c-[mo] { color: #000000 } /* Literal.Number.Oct */
-c-[sb] { color: #a67f59 } /* Literal.String.Backtick */
-c-[sc] { color: #a67f59 } /* Literal.String.Char */
-c-[sd] { color: #a67f59 } /* Literal.String.Doc */
-c-[se] { color: #a67f59 } /* Literal.String.Escape */
-c-[sh] { color: #a67f59 } /* Literal.String.Heredoc */
-c-[si] { color: #a67f59 } /* Literal.String.Interpol */
-c-[sx] { color: #a67f59 } /* Literal.String.Other */
-c-[sr] { color: #a67f59 } /* Literal.String.Regex */
-c-[ss] { color: #a67f59 } /* Literal.String.Symbol */
-c-[vc] { color: #0077aa } /* Name.Variable.Class */
-c-[vg] { color: #0077aa } /* Name.Variable.Global */
-c-[vi] { color: #0077aa } /* Name.Variable.Instance */
-c-[il] { color: #000000 } /* Literal.Number.Integer.Long */
-
-@media (prefers-color-scheme: dark) {
-    .highlight:not(.idl) { background: rgba(255, 255, 255, .05); }
-
-    c-[a] { color: #d33682 } /* Keyword.Declaration */
-    c-[b] { color: #d33682 } /* Keyword.Type */
-    c-[c] { color: #2aa198 } /* Comment */
-    c-[d] { color: #2aa198 } /* Comment.Multiline */
-    c-[e] { color: #268bd2 } /* Name.Attribute */
-    c-[f] { color: #b58900 } /* Name.Tag */
-    c-[g] { color: #cb4b16 } /* Name.Variable */
-    c-[k] { color: #d33682 } /* Keyword */
-    c-[l] { color: #657b83 } /* Literal */
-    c-[m] { color: #657b83 } /* Literal.Number */
-    c-[n] { color: #268bd2 } /* Name */
-    c-[o] { color: #657b83 } /* Operator */
-    c-[p] { color: #657b83 } /* Punctuation */
-    c-[s] { color: #6c71c4 } /* Literal.String */
-    c-[t] { color: #6c71c4 } /* Literal.String.Single */
-    c-[u] { color: #6c71c4 } /* Literal.String.Double */
-    c-[ch] { color: #2aa198 } /* Comment.Hashbang */
-    c-[cp] { color: #2aa198 } /* Comment.Preproc */
-    c-[cpf] { color: #2aa198 } /* Comment.PreprocFile */
-    c-[c1] { color: #2aa198 } /* Comment.Single */
-    c-[cs] { color: #2aa198 } /* Comment.Special */
-    c-[kc] { color: #d33682 } /* Keyword.Constant */
-    c-[kn] { color: #d33682 } /* Keyword.Namespace */
-    c-[kp] { color: #d33682 } /* Keyword.Pseudo */
-    c-[kr] { color: #d33682 } /* Keyword.Reserved */
-    c-[ld] { color: #657b83 } /* Literal.Date */
-    c-[nc] { color: #268bd2 } /* Name.Class */
-    c-[no] { color: #268bd2 } /* Name.Constant */
-    c-[nd] { color: #268bd2 } /* Name.Decorator */
-    c-[ni] { color: #268bd2 } /* Name.Entity */
-    c-[ne] { color: #268bd2 } /* Name.Exception */
-    c-[nf] { color: #268bd2 } /* Name.Function */
-    c-[nl] { color: #268bd2 } /* Name.Label */
-    c-[nn] { color: #268bd2 } /* Name.Namespace */
-    c-[py] { color: #268bd2 } /* Name.Property */
-    c-[ow] { color: #657b83 } /* Operator.Word */
-    c-[mb] { color: #657b83 } /* Literal.Number.Bin */
-    c-[mf] { color: #657b83 } /* Literal.Number.Float */
-    c-[mh] { color: #657b83 } /* Literal.Number.Hex */
-    c-[mi] { color: #657b83 } /* Literal.Number.Integer */
-    c-[mo] { color: #657b83 } /* Literal.Number.Oct */
-    c-[sa] { color: #6c71c4 } /* Literal.String.Affix */
-    c-[sb] { color: #6c71c4 } /* Literal.String.Backtick */
-    c-[sc] { color: #6c71c4 } /* Literal.String.Char */
-    c-[dl] { color: #6c71c4 } /* Literal.String.Delimiter */
-    c-[sd] { color: #6c71c4 } /* Literal.String.Doc */
-    c-[se] { color: #6c71c4 } /* Literal.String.Escape */
-    c-[sh] { color: #6c71c4 } /* Literal.String.Heredoc */
-    c-[si] { color: #6c71c4 } /* Literal.String.Interpol */
-    c-[sx] { color: #6c71c4 } /* Literal.String.Other */
-    c-[sr] { color: #6c71c4 } /* Literal.String.Regex */
-    c-[ss] { color: #6c71c4 } /* Literal.String.Symbol */
-    c-[fm] { color: #268bd2 } /* Name.Function.Magic */
-    c-[vc] { color: #cb4b16 } /* Name.Variable.Class */
-    c-[vg] { color: #cb4b16 } /* Name.Variable.Global */
-    c-[vi] { color: #cb4b16 } /* Name.Variable.Instance */
-    c-[vm] { color: #cb4b16 } /* Name.Variable.Magic */
-    c-[il] { color: #657b83 } /* Literal.Number.Integer.Long */
+  color-scheme: light dark;
 }
 
-@media print {
-    /* Darken colors for print that would otherwise print too faintly */
-    c-[c]  { color: #555555 } /* Comment */
-    c-[d]  { color: #555555 } /* Comment.Multiline */
-    c-[cp] { color: #555555 } /* Comment.Preproc */
-    c-[c1] { color: #555555 } /* Comment.Single */
-    c-[cs] { color: #555555 } /* Comment.Special */
-    c-[o]  { color: #222222 } /* Operator */
-    c-[p]  { color: #222222 } /* Punctuation */
-    c-[ow] { color: #222222 } /* Operator.Word */
-    c-[s]  { color: #664400 } /* Literal.String */
-    c-[t]  { color: #664400 } /* Literal.String.Single */
-    c-[u]  { color: #664400 } /* Literal.String.Double */
-    c-[sb] { color: #664400 } /* Literal.String.Backtick */
-    c-[sc] { color: #664400 } /* Literal.String.Char */
-    c-[sd] { color: #664400 } /* Literal.String.Doc */
-    c-[se] { color: #664400 } /* Literal.String.Escape */
-    c-[sh] { color: #664400 } /* Literal.String.Heredoc */
-    c-[si] { color: #664400 } /* Literal.String.Interpol */
-    c-[sx] { color: #664400 } /* Literal.String.Other */
-    c-[sr] { color: #664400 } /* Literal.String.Regex */
-    c-[ss] { color: #664400 } /* Literal.String.Symbol */
+pre[highlight], pre.highlight {
+  background-color: var(--syntax-background);
+  color: var(--syntax-foreground);
 }
+
+::highlight(comment),
+::highlight(quote) { color: var(--syntax-comment); }
+
+::highlight(keyword),
+::highlight(storage),
+::highlight(at-rule),
+::highlight(doctype),
+::highlight(important),
+::highlight(section) { color: var(--syntax-keyword); }
+
+::highlight(operator),
+::highlight(punctuation) { color: var(--syntax-operator); }
+
+::highlight(string),
+::highlight(regexp),
+::highlight(attribute-value),
+::highlight(link),
+::highlight(raw) { color: var(--syntax-string); }
+
+::highlight(numeric),
+::highlight(boolean),
+::highlight(constant),
+::highlight(symbol),
+::highlight(character-entity),
+::highlight(anchor),
+::highlight(entity) { color: var(--syntax-constant); }
+
+::highlight(function),
+::highlight(decorator),
+::highlight(animation) { color: var(--syntax-function); }
+
+::highlight(type),
+::highlight(support) { color: var(--syntax-type); }
+
+::highlight(variable),
+::highlight(interpolation) { color: var(--syntax-variable); }
+
+::highlight(property),
+::highlight(key),
+::highlight(attribute-name) { color: var(--syntax-property); }
+
+::highlight(tag) { color: var(--syntax-tag); }
+
+::highlight(selector) { color: var(--syntax-selector); }
+
+::highlight(inserted) { color: var(--syntax-inserted); }
+
+::highlight(deleted) { color: var(--syntax-deleted); }
 </style>
  <body class="h-entry">
   <div class="head">
@@ -732,7 +663,7 @@ c-[il] { color: #000000 } /* Literal.Number.Integer.Long */
 </p>
    <h1 class="no-ref p-name" id="title">HTML Ruby Markup Extensions</h1>
    <p id="w3c-state"><a href="https://www.w3.org/standards/types/#ED">Editor’s Draft</a>,
-    <time class="dt-updated" datetime="2026-11-09">9 November 2026</time></p>
+    <time class="dt-updated" datetime="2026-12-31">31 December 2026</time></p>
    <details open>
     <summary>More details about this document</summary>
     <div data-fill-with="spec-metadata">
@@ -819,7 +750,7 @@ between W3C and the WHATWG.</p>
 Introduction</span></a>
      <ol class="toc">
       <li><a href="#relations"><span class="secno">1.1</span> <span class="content">
-Background and Relation to the <span data-biblio-display="inline"><cite>HTML Standard</cite></span></span></a>
+Background and Relation to the <span><cite>HTML Standard</cite></span></span></a>
      </ol>
     <li>
      <a href="#elements"><span class="secno">2</span> <span class="content">
@@ -948,29 +879,31 @@ Introduction</span><a class="self-link" href="#intro"></a></h2>
 	to describe the semantic associations between the base text and its annotations,
 	to enable its various visual layouts
 	as well as correct non-visual presentation and processing.</p>
-   <p class="note" role="note"><span class="marker">Note:</span> <a data-biblio-display="inline" data-link-type="biblio" href="https://drafts.csswg.org/css-ruby-1/"><cite>CSS Ruby Annotation Layout Module Level 1</cite></a> defines the ruby layout model in CSS,
+   <p class="note" role="note"><span class="marker">Note:</span> <a data-link-type="biblio" href="https://drafts.csswg.org/css-ruby-1/"><cite>CSS Ruby Annotation Layout Module Level 1</cite></a> defines the ruby layout model in CSS,
 	enabling the ruby presentation described above
 	and frequently desired variations.</p>
    <h3 class="heading settled" data-level="1.1" id="relations"><span class="secno">1.1. </span><span class="content">
-Background and Relation to the <a data-biblio-display="inline" data-link-type="biblio" href="https://html.spec.whatwg.org/multipage/"><cite>HTML Standard</cite></a></span><a class="self-link" href="#relations"></a></h3>
+Background and Relation to the <a data-link-type="biblio" href="https://html.spec.whatwg.org/multipage/"><cite>HTML Standard</cite></a></span><a class="self-link" href="#relations"></a></h3>
    <p>A set of HTML elements to markup ruby has evolved over the years in multiple specifications,
-	starting from the 2001 <a data-biblio-display="inline" data-link-type="biblio" href="https://www.w3.org/TR/ruby/"><cite>Ruby Annotation</cite></a> specification
-	all the way to the current <a data-biblio-display="inline" data-link-type="biblio" href="https://html.spec.whatwg.org/multipage/"><cite>HTML Standard</cite></a>,
+	starting from the 2001 <a data-link-type="biblio" href="https://www.w3.org/TR/ruby/"><cite>Ruby Annotation</cite></a> specification
+	all the way to the current <a data-link-type="biblio" href="https://html.spec.whatwg.org/multipage/"><cite>HTML Standard</cite></a>,
 	with different incarnations varying in flexibility, complexity, or verbosity.</p>
    <p>While concise and effective in simple cases,
-	the ruby model described in the <a data-biblio-display="inline" data-link-type="biblio" href="https://html.spec.whatwg.org/multipage/"><cite>HTML Standard</cite></a>
+	the ruby model described in the <a data-link-type="biblio" href="https://html.spec.whatwg.org/multipage/"><cite>HTML Standard</cite></a>
 	(at the time of writing this document)
 	is insufficiently expressive to handle all use cases well.
 	Moreover, some aspects of it are also not interoperably implemented;
 	yet implementing them would not completely address the remaining use cases.
 	Additionally, these aspects are at odds with the CSS layout model.</p>
-   <p>This specification is written to promote—​and guide implementations of—​a revised and extended model for ruby,
+   <p>This specification is written to promote —
+	and guide implementations of —
+	a revised and extended model for ruby,
 	in order to more completely address the needs of ruby on the Web platform.
 	This effort is undertaken with the <a href="https://www.w3.org/2022/02/ruby-agreement">agreement of W3C and the WHATWG</a>.</p>
    <p><a href="#diff-html">Appendix B:
 Comparison With The HTML Standard</a> summarizes the main differences,
 	and provides a brief overview of why these differences are desirable.</p>
-   <p>Note that the semantics of the subset of the <a data-biblio-display="inline" data-link-type="biblio" href="https://html.spec.whatwg.org/multipage/"><cite>HTML Standard</cite></a>
+   <p>Note that the semantics of the subset of the <a data-link-type="biblio" href="https://html.spec.whatwg.org/multipage/"><cite>HTML Standard</cite></a>
 	that is interoperably implemented
 	remain unchanged in this extension specification,
 	making the ruby model described here
@@ -981,18 +914,18 @@ Comparison With The HTML Standard</a> summarizes the main differences,
 		In this document,
 		advisement blocks like this one
 		indicate how normative parts of the document
-		relate to and replace various part of the <a data-biblio-display="inline" data-link-type="biblio" href="https://html.spec.whatwg.org/multipage/"><cite>HTML Standard</cite></a>.
+		relate to and replace various part of the <a data-link-type="biblio" href="https://html.spec.whatwg.org/multipage/"><cite>HTML Standard</cite></a>.
 	</div>
    <p>It is hoped that the changes described here will in time
 	be adopted by the WHATWG
-	and integrated into the <a data-biblio-display="inline" data-link-type="biblio" href="https://html.spec.whatwg.org/multipage/"><cite>HTML Standard</cite></a>,
+	and integrated into the <a data-link-type="biblio" href="https://html.spec.whatwg.org/multipage/"><cite>HTML Standard</cite></a>,
 	reducing the delta between the two documents.</p>
    <h2 class="heading settled" data-level="2" id="elements"><span class="secno">2. </span><span class="content">
 HTML Elements for Ruby</span><a class="self-link" href="#elements"></a></h2>
    <div class="advisement">
-		This section and it subsections replace and extendent
+		This section and its subsections replace and extend
 		sections <a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-ruby-element"><cite>HTML</cite> § 4.5.10 The ruby element</a> through <a href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-rp-element"><cite>HTML</cite> § 4.5.12 The rp element</a>
-		of the <a data-biblio-display="inline" data-link-type="biblio" href="https://html.spec.whatwg.org/multipage/"><cite>HTML Standard</cite></a>.
+		of the <a data-link-type="biblio" href="https://html.spec.whatwg.org/multipage/"><cite>HTML Standard</cite></a>.
 	</div>
    <h3 class="heading settled" data-level="2.1" id="the-ruby-element"><span class="secno">2.1. </span><span class="content">
 The <dfn class="dfn-paneled" data-dfn-type="element" data-export id="elementdef-ruby"><code>ruby</code></dfn> element</span><a class="self-link" href="#the-ruby-element"></a></h3>
@@ -1041,15 +974,15 @@ The <dfn class="dfn-paneled" data-dfn-type="element" data-export id="elementdef-
 	Ruby is most commonly presented as interlinear annotations,
 	although other presentations are also used.
 	<span class="non-normative">A more complete introduction to ruby and its rendering
-	can be found in W3C’s <a data-biblio-display="inline" data-link-type="biblio" href="https://www.w3.org/International/questions/qa-ruby"><cite>What is ruby?</cite></a> article
-	and in <a data-biblio-display="inline" data-link-type="biblio" href="https://drafts.csswg.org/css-ruby-1/"><cite>CSS Ruby Annotation Layout Module Level 1</cite></a>.</span></p>
+	can be found in W3C’s <a data-link-type="biblio" href="https://www.w3.org/International/questions/qa-ruby"><cite>What is ruby?</cite></a> article
+	and in <a data-link-type="biblio" href="https://drafts.csswg.org/css-ruby-1/"><cite>CSS Ruby Annotation Layout Module Level 1</cite></a>.</span></p>
    <div class="example" id="basic-ruby-ex">
     <a class="self-link" href="#basic-ruby-ex"></a>
 		This example shows Japanese text,
 		with ruby markup used to annotate the ideographs with their pronunciation.
 
 		
-<pre><code class="highlight"><c- p>&lt;</c-><c- f>ruby</c-><c- p>>&lt;</c-><c- f>rb</c-><c- p>></c->霧<c- p>&lt;/</c-><c- f>rb</c-><c- p>>&lt;</c-><c- f>rt</c-><c- p>></c->きり<c- p>&lt;/</c-><c- f>rt</c-><c- p>>&lt;/</c-><c- f>ruby</c-><c- p>></c->とも<c- p>&lt;</c-><c- f>ruby</c-><c- p>>&lt;</c-><c- f>rb</c-><c- p>></c->霞<c- p>&lt;/</c-><c- f>rb</c-><c- p>>&lt;</c-><c- f>rt</c-><c- p>></c->かすみ<c- p>&lt;/</c-><c- f>rt</c-><c- p>>&lt;/</c-><c- f>ruby</c-><c- p>></c->とも
+<pre><code class="highlight" data-language="html">&lt;ruby>&lt;rb>霧&lt;/rb>&lt;rt>きり&lt;/rt>&lt;/ruby>とも&lt;ruby>&lt;rb>霞&lt;/rb>&lt;rt>かすみ&lt;/rt>&lt;/ruby>とも
 </code></pre>
     <p>A typical rendering would be something akin to the following image:</p>
     <figure>
@@ -1109,9 +1042,9 @@ The <dfn class="dfn-paneled" data-dfn-type="element" data-export id="elementdef-
 			<img alt="“Beautiful” in Chinese,
 					with both pinyin and bopomofo annotations." height="84" src="images/zhuyin-mei.png" width="80">
 		</figure>
-<pre><code class="highlight"><c- p>&lt;</c-><c- f>ruby</c-> <c- e>lang</c-><c- o>=</c-><c- s>zh-TW</c-><c- p>></c->
-  <c- p>&lt;</c-><c- f>rb</c-><c- p>></c->美<c- p>&lt;/</c-><c- f>rb</c-><c- p>>&lt;</c-><c- f>rtc</c-><c- p>>&lt;</c-><c- f>rt</c-><c- p>></c->ㄇㄟˇ<c- p>&lt;/</c-><c- f>rt</c-><c- p>>&lt;/</c-><c- f>rtc</c-><c- p>>&lt;</c-><c- f>rtc</c-> <c- e>lang</c-><c- o>=</c-><c- s>zh-Latn</c-><c- p>>&lt;</c-><c- f>rt</c-><c- p>></c->měi<c- p>&lt;/</c-><c- f>rt</c-><c- p>>&lt;/</c-><c- f>rtc</c-><c- p>></c->
-<c- p>&lt;/</c-><c- f>ruby</c-><c- p>></c->
+<pre><code class="highlight" data-language="html">&lt;ruby lang=zh-TW>
+  &lt;rb>美&lt;/rb>&lt;rtc>&lt;rt>ㄇㄟˇ&lt;/rt>&lt;/rtc>&lt;rtc lang=zh-Latn>&lt;rt>měi&lt;/rt>&lt;/rtc>
+&lt;/ruby>
 </code></pre>
     <p>Certain features of HTML ruby allow for simpler markup:
 
@@ -1134,17 +1067,17 @@ The <dfn class="dfn-paneled" data-dfn-type="element" data-export id="elementdef-
 			
      <li>
 				Text contained directly by an <code><a data-link-type="element" href="#elementdef-rtc" id="ref-for-elementdef-rtc④">rtc</a></code> element
-				implicity represents a <a data-link-type="dfn" href="#ruby-annotation-units" id="ref-for-ruby-annotation-units①">ruby annotation unit</a>.
+				implicitly represents a <a data-link-type="dfn" href="#ruby-annotation-units" id="ref-for-ruby-annotation-units①">ruby annotation unit</a>.
 		
     </ul>
     <p>In effect,
 		the above example is equivalent
 		(in meaning, though not in the DOM it produces)
 		to the following:</p>
-<pre><code class="highlight"><c- p>&lt;</c-><c- f>ruby</c-> <c- e>lang</c-><c- o>=</c-><c- s>zh-TW</c-><c- p>></c->美<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->ㄇㄟˇ<c- p>&lt;</c-><c- f>rtc</c-> <c- e>lang</c-><c- o>=</c-><c- s>zh-Latn</c-><c- p>></c->měi<c- p>&lt;/</c-><c- f>ruby</c-><c- p>></c->
+<pre><code class="highlight" data-language="html">&lt;ruby lang=zh-TW>美&lt;rt>ㄇㄟˇ&lt;rtc lang=zh-Latn>měi&lt;/ruby>
 </code></pre>
    </div>
-   <p class="note" role="note"><span class="marker">Note:</span> The <a data-biblio-display="inline" data-link-type="biblio" href="https://drafts.csswg.org/css-ruby-1/"><cite>CSS Ruby Annotation Layout Module Level 1</cite></a> enables authors
+   <p class="note" role="note"><span class="marker">Note:</span> The <a data-link-type="biblio" href="https://drafts.csswg.org/css-ruby-1/"><cite>CSS Ruby Annotation Layout Module Level 1</cite></a> enables authors
 	to control the rendering of the HTML <code><a data-link-type="element" href="#elementdef-ruby" id="ref-for-elementdef-ruby④">ruby</a></code> element and its contents,
 	supporting a variety of layouts based on the same markup.</p>
    <div class="example" id="ruby-bopomofo-ex">
@@ -1185,7 +1118,7 @@ The <dfn class="dfn-paneled" data-dfn-type="element" data-export id="elementdef-
     <p>These differences are stylistic,
 		not semantic,
 		and therefore share the same markup:</p>
-<pre lang="zh-TW"><code class="highlight"><c- p>&lt;</c-><c- f>ruby</c-> <c- e>lang</c-><c- o>=</c-><c- s>zh-TW</c-><c- p>>&lt;</c-><c- f>rb</c-><c- p>></c->電<c- p>&lt;</c-><c- f>rb</c-><c- p>></c->腦<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->ㄉㄧㄢˋ<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->ㄋㄠˇ<c- p>&lt;/</c-><c- f>ruby</c-><c- p>></c->
+<pre lang="zh-TW"><code class="highlight" data-language="html">&lt;ruby lang=zh-TW>&lt;rb>電&lt;rb>腦&lt;rt>ㄉㄧㄢˋ&lt;rt>ㄋㄠˇ&lt;/ruby>
 </code></pre>
    </div>
    <h4 class="heading settled" data-level="2.1.1" id="ruby-pairing"><span class="secno">2.1.1. </span><span class="content">
@@ -1225,16 +1158,16 @@ Ruby Segmentation and Pairing</span><a class="self-link" href="#ruby-pairing"></
 		each character is individually annotated in its own <code><a data-link-type="element" href="#elementdef-ruby" id="ref-for-elementdef-ruby⑤">ruby</a></code> element:
 
 
-    <p><code class="highlight" lang="zh">
-			<c- p>&lt;</c-><c- f>ruby</c-><c- p>></c->千<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->qiān<c- p>&lt;/</c-><c- f>ruby</c-><c- p>>&lt;</c-><c- f>ruby</c-><c- p>></c->里<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->lǐ<c- p>&lt;/</c-><c- f>ruby</c-><c- p>>&lt;</c-><c- f>ruby</c-><c- p>></c->之<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->zhī<c- p>&lt;/</c-><c- f>ruby</c-><c- p>>&lt;</c-><c- f>ruby</c-><c- p>></c->行<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->xíng<c- p>&lt;/</c-><c- f>ruby</c-><c- p>></c->﹐<c- p>&lt;</c-><c- f>ruby</c-><c- p>></c->始<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->shǐ<c- p>&lt;/</c-><c- f>ruby</c-><c- p>>&lt;</c-><c- f>ruby</c-><c- p>></c->於<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->yú<c- p>&lt;/</c-><c- f>ruby</c-><c- p>>&lt;</c-><c- f>ruby</c-><c- p>></c->足<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->zú<c- p>&lt;/</c-><c- f>ruby</c-><c- p>>&lt;</c-><c- f>ruby</c-><c- p>></c->下<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->xià<c- p>&lt;/</c-><c- f>ruby</c-><c- p>></c->。
+    <p><code class="highlight" data-language="html" lang="zh">
+			&lt;ruby>千&lt;rt>qiān&lt;/ruby>&lt;ruby>里&lt;rt>lǐ&lt;/ruby>&lt;ruby>之&lt;rt>zhī&lt;/ruby>&lt;ruby>行&lt;rt>xíng&lt;/ruby>﹐&lt;ruby>始&lt;rt>shǐ&lt;/ruby>&lt;ruby>於&lt;rt>yú&lt;/ruby>&lt;ruby>足&lt;rt>zú&lt;/ruby>&lt;ruby>下&lt;rt>xià&lt;/ruby>。
 		</code></p>
     <figure>
 			<img alt="A Chinese phrase,
 				with each character phonetically annotated with a pinyin syllable" height="75" src="images/ruby-pinyin.png" width="365">
 		</figure>
     <p>Multiple adjacent ruby segments can also be combined into the same <code><a data-link-type="element" href="#elementdef-ruby" id="ref-for-elementdef-ruby⑥">ruby</a></code> parent:</p>
-    <p><code class="highlight" lang="zh">
-			<c- p>&lt;</c-><c- f>ruby</c-><c- p>></c->千<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->qiān<c- p>&lt;/</c-><c- f>rt</c-><c- p>></c->里<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->lǐ<c- p>&lt;/</c-><c- f>rt</c-><c- p>></c->之<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->zhī<c- p>&lt;/</c-><c- f>rt</c-><c- p>></c->行<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->xíng<c- p>&lt;/</c-><c- f>ruby</c-><c- p>></c->﹐<c- p>&lt;</c-><c- f>ruby</c-><c- p>></c->始<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->shǐ<c- p>&lt;/</c-><c- f>rt</c-><c- p>></c->於<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->yú<c- p>&lt;/</c-><c- f>rt</c-><c- p>></c->足<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->zú<c- p>&lt;/</c-><c- f>rt</c-><c- p>></c->下<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->xià<c- p>&lt;/</c-><c- f>ruby</c-><c- p>></c->。
+    <p><code class="highlight" data-language="html" lang="zh">
+			&lt;ruby>千&lt;rt>qiān&lt;/rt>里&lt;rt>lǐ&lt;/rt>之&lt;rt>zhī&lt;/rt>行&lt;rt>xíng&lt;/ruby>﹐&lt;ruby>始&lt;rt>shǐ&lt;/rt>於&lt;rt>yú&lt;/rt>足&lt;rt>zú&lt;/rt>下&lt;rt>xià&lt;/ruby>。
 		</code></p>
    </div>
    <p>The process of <dfn class="dfn-paneled" data-dfn-type="dfn" data-export id="annotation-pairing">annotation pairing</dfn> associates <a data-link-type="dfn" href="#ruby-annotation-units" id="ref-for-ruby-annotation-units④">ruby annotation units</a>
@@ -1287,7 +1220,7 @@ Ruby Segmentation and Pairing</span><a class="self-link" href="#ruby-pairing"></
 		“<span lang="ja">京都市（きょうとし）</span>”,
 		not “<span lang="ja">京（きょう）都（と）市（し）</span>”.
 		This can be marked up using consecutive <code><a data-link-type="element" href="#elementdef-rb" id="ref-for-elementdef-rb⑤">rb</a></code> elements followed by consecutive <code><a data-link-type="element" href="#elementdef-rt" id="ref-for-elementdef-rt⑨">rt</a></code> elements:</p>
-<pre><code class="highlight"><c- p>&lt;</c-><c- f>ruby</c-><c- p>>&lt;</c-><c- f>rb</c-><c- p>></c->京<c- p>&lt;</c-><c- f>rb</c-><c- p>></c->都<c- p>&lt;</c-><c- f>rb</c-><c- p>></c->市<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->きょう<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->と<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->し<c- p>&lt;/</c-><c- f>ruby</c-><c- p>></c->
+<pre><code class="highlight" data-language="html">&lt;ruby>&lt;rb>京&lt;rb>都&lt;rb>市&lt;rt>きょう&lt;rt>と&lt;rt>し&lt;/ruby>
 </code></pre>
     <p>If each base character was immediately followed by its annotation in the markup
 		(each base-annotation pair forming its own segment),
@@ -1301,7 +1234,7 @@ Ruby Segmentation and Pairing</span><a class="self-link" href="#ruby-pairing"></
 		falls back to inline layout automatically from interlinear layout.
 		The <code><a data-link-type="element" href="#elementdef-rp" id="ref-for-elementdef-rp④">rp</a></code> element can be inserted
 		to provide the appropriate punctuation for when ruby is not supported:</p>
-<pre><code class="highlight"><c- p>&lt;</c-><c- f>ruby</c-><c- p>>&lt;</c-><c- f>rb</c-><c- p>></c->京<c- p>&lt;</c-><c- f>rb</c-><c- p>></c->都<c- p>&lt;</c-><c- f>rb</c-><c- p>></c->市<c- p>&lt;</c-><c- f>rp</c-><c- p>></c->（<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->きょう<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->と<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->し<c- p>&lt;</c-><c- f>rp</c-><c- p>></c->）<c- p>&lt;/</c-><c- f>ruby</c-><c- p>></c->
+<pre><code class="highlight" data-language="html">&lt;ruby>&lt;rb>京&lt;rb>都&lt;rb>市&lt;rp>（&lt;rt>きょう&lt;rt>と&lt;rt>し&lt;rp>）&lt;/ruby>
 </code></pre>
    </div>
    <h4 class="heading non-normative settled" data-level="2.1.2" id="ruby-compound"><span class="secno">2.1.2. </span><span class="content">
@@ -1328,7 +1261,7 @@ Markup Patterns for Multi-Character Ruby</span><a class="self-link" href="#ruby-
 
     <p>Therefore phonetic ruby indicating the reading of 今日
 		would be marked up as follows:</p>
-<pre><code class="highlight"><c- p>&lt;</c-><c- f>ruby</c-><c- p>></c->今日<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->きょう<c- p>&lt;/</c-><c- f>ruby</c-><c- p>></c->
+<pre><code class="highlight" data-language="html">&lt;ruby>今日&lt;rt>きょう&lt;/ruby>
 </code></pre>
     <figure>
 		<img alt="“きょう” annotating “今日”" height="71" src="images/group.png" width="87">
@@ -1348,7 +1281,7 @@ Markup Patterns for Multi-Character Ruby</span><a class="self-link" href="#ruby-
 		has an English-derived synonym
 		(written in katakana)
 		given as an annotation:</p>
-<pre><code class="highlight"><c- p>&lt;</c-><c- f>ruby</c-><c- p>></c->境界面<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->インターフェース<c- p>&lt;/</c-><c- f>ruby</c-><c- p>></c->
+<pre><code class="highlight" data-language="html">&lt;ruby>境界面&lt;rt>インターフェース&lt;/ruby>
 </code></pre>
     <figure>
 			<img alt="“インターフェース” annotating “境界面”" height="70" src="images/ruby-interface.png" width="170">
@@ -1356,7 +1289,7 @@ Markup Patterns for Multi-Character Ruby</span><a class="self-link" href="#ruby-
     <p>Here a compound ideographic word
 		has its English equivalent
 		directly provided as an annotation:</p>
-<pre><code class="highlight"><c- p>&lt;</c-><c- f>ruby</c-> <c- e>lang</c-><c- o>=</c-><c- s>"ja"</c-><c- p>></c->編集者<c- p>&lt;</c-><c- f>rt</c-> <c- e>lang</c-><c- o>=</c-><c- s>"en"</c-><c- p>></c->editor<c- p>&lt;/</c-><c- f>ruby</c-><c- p>></c->
+<pre><code class="highlight" data-language="html">&lt;ruby lang="ja">編集者&lt;rt lang="en">editor&lt;/ruby>
 </code></pre>
     <figure>
 			<img alt="“editor” annotating “編集者”" height="70" src="images/ruby-editor.png" width="130">
@@ -1388,7 +1321,7 @@ Markup Patterns for Multi-Character Ruby</span><a class="self-link" href="#ruby-
 		In this style,
 		when an annotation is visually longer than the character it annotates,
 		surrounding text is pushed apart,
-		to make the correspondance between each character and its annotation clear.</p>
+		to make the correspondence between each character and its annotation clear.</p>
     <figure>
 			<img alt="“Jōruri” written in horizontal Japanese,
 					with phonetic annotations over each of the three characters.
@@ -1478,7 +1411,7 @@ Markup Patterns for Multi-Character Ruby</span><a class="self-link" href="#ruby-
 		since choosing whether to render as “jukugo ruby” and its variants is a stylistic choice.
 		Markup needs to encode both the pairing information within the word
 		as well as the grouping of these pairs as a single word:</p>
-<pre><code class="highlight"><c- p>&lt;</c-><c- f>ruby</c-><c- p>>&lt;</c-><c- f>rb</c-><c- p>></c->浄<c- p>&lt;</c-><c- f>rb</c-><c- p>></c->瑠<c- p>&lt;</c-><c- f>rb</c-><c- p>></c->璃<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->じょう<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->る<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->り<c- p>&lt;/</c-><c- f>ruby</c-><c- p>></c->
+<pre><code class="highlight" data-language="html">&lt;ruby>&lt;rb>浄&lt;rb>瑠&lt;rb>璃&lt;rt>じょう&lt;rt>る&lt;rt>り&lt;/ruby>
 </code></pre>
     <p>Correct “jukugo ruby” is not possible
 		if all the base characters are part of a single <code><a data-link-type="element" href="#elementdef-rb" id="ref-for-elementdef-rb⑥">rb</a></code> element
@@ -1486,12 +1419,12 @@ Markup Patterns for Multi-Character Ruby</span><a class="self-link" href="#ruby-
 		as their individual pairings would be lost.</p>
    </div>
    <p class="note" role="note"><span class="marker">Note:</span> For more details on Japanese and Chinese ruby usage and rendering,
-	see <a data-biblio-display="inline" data-link-type="biblio" href="https://w3c.github.io/jlreq/"><cite>Requirements for Japanese Text Layout 日本語組版処理の要件(日本語版)</cite></a>
+	see <a data-link-type="biblio" href="https://w3c.github.io/jlreq/"><cite>Requirements for Japanese Text Layout 日本語組版処理の要件(日本語版)</cite></a>
 	(particularly
 	<a href="https://w3c.github.io/jlreq/#ruby_and_emphasis_dots">Ruby and Emphasis Dots</a>
 	and <a href="https://w3c.github.io/jlreq/#positioning_of_jukugoruby">Appendix F</a>),
-	<a data-biblio-display="inline" data-link-type="biblio" href="https://w3c.github.io/simple-ruby/"><cite>Rules for Simple Placement of Japanese Ruby</cite></a>,
-	and the section on <a href="https://www.w3.org/International/clreq/#h_inline_notes">Inline notes &amp; annotations</a> of <a data-biblio-display="inline" data-link-type="biblio" href="https://www.w3.org/International/clreq/"><cite>Requirements for Chinese Text Layout - 中文排版需求</cite></a>.</p>
+	<a data-link-type="biblio" href="https://w3c.github.io/simple-ruby/"><cite>Rules for Simple Placement of Japanese Ruby</cite></a>,
+	and the section on <a href="https://www.w3.org/International/clreq/#h_inline_notes">Inline notes &amp; annotations</a> of <a data-link-type="biblio" href="https://www.w3.org/International/clreq/"><cite>Requirements for Chinese Text Layout - 中文排版需求</cite></a>.</p>
    <h3 class="heading settled" data-level="2.2" id="the-rb-element"><span class="secno">2.2. </span><span class="content">
 The <dfn class="dfn-paneled" data-dfn-type="element" data-export id="elementdef-rb"><code>rb</code></dfn> element</span><a class="self-link" href="#the-rb-element"></a></h3>
    <dl class="def">
@@ -1535,10 +1468,10 @@ The <dfn class="dfn-paneled" data-dfn-type="element" data-export id="elementdef-
 		When no <code><a data-link-type="element" href="#elementdef-rb" id="ref-for-elementdef-rb⑨">rb</a></code> element is used, the base is implied:
 
 		
-<pre><code class="highlight"><c- p>&lt;</c-><c- f>ruby</c-><c- p>></c->base<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->annotation<c- p>&lt;/</c-><c- f>ruby</c-><c- p>></c->
+<pre><code class="highlight" data-language="html">&lt;ruby>base&lt;rt>annotation&lt;/ruby>
 </code></pre>
     <p>The element can also be made explicit:</p>
-<pre><code class="highlight"><c- p>&lt;</c-><c- f>ruby</c-><c- p>>&lt;</c-><c- f>rb</c-><c- p>></c->base<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->annotation<c- p>&lt;/</c-><c- f>ruby</c-><c- p>></c->
+<pre><code class="highlight" data-language="html">&lt;ruby>&lt;rb>base&lt;rt>annotation&lt;/ruby>
 </code></pre>
     <p>Both markup patterns have identical semantics.
 		Explicit <code><a data-link-type="element" href="#elementdef-rb" id="ref-for-elementdef-rb①⓪">rb</a></code> elements can be useful for styling,
@@ -1660,7 +1593,7 @@ The <dfn class="dfn-paneled" data-dfn-type="element" data-export id="elementdef-
 			<img alt="上手 (skill) annotated in both kana and romaji" height="81" src="images/mono-or-jukugo-double.png" width="72">
 		</figure>
     <p>This enabled by the following  markup:</p>
-<pre><code class="highlight"><c- p>&lt;</c-><c- f>ruby</c-><c- p>>&lt;</c-><c- f>rb</c-><c- p>></c->上<c- p>&lt;</c-><c- f>rb</c-><c- p>></c->手<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->じよう<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->ず<c- p>&lt;</c-><c- f>rtc</c-><c- p>>&lt;</c-><c- f>rt</c-><c- p>></c->jou<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->zu<c- p>&lt;/</c-><c- f>ruby</c-><c- p>></c->
+<pre><code class="highlight" data-language="html">&lt;ruby>&lt;rb>上&lt;rb>手&lt;rt>じよう&lt;rt>ず&lt;rtc>&lt;rt>jou&lt;rt>zu&lt;/ruby>
 </code></pre>
    </div>
    <p class="note" role="note"><span class="marker">Note:</span> Text that is a direct child of the <code><a data-link-type="element" href="#elementdef-rtc" id="ref-for-elementdef-rtc①③">rtc</a></code> element
@@ -1680,7 +1613,7 @@ The <dfn class="dfn-paneled" data-dfn-type="element" data-export id="elementdef-
 					with both pinyin and the original English as annotations." height="84" src="images/group-double.png" width="113">
 		</figure>
     <p>Which is marked up as follows:</p>
-<pre><code class="highlight"><c- p>&lt;</c-><c- f>ruby</c-><c- p>>&lt;</c-><c- f>rb</c-><c- p>></c->旧<c- p>&lt;</c-><c- f>rb</c-><c- p>></c->金<c- p>&lt;</c-><c- f>rb</c-><c- p>></c->山<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->jiù<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->jīn<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->shān<c- p>&lt;</c-><c- f>rtc</c-><c- p>></c->San Francisco<c- p>&lt;/</c-><c- f>ruby</c-><c- p>></c->
+<pre><code class="highlight" data-language="html">&lt;ruby>&lt;rb>旧&lt;rb>金&lt;rb>山&lt;rt>jiù&lt;rt>jīn&lt;rt>shān&lt;rtc>San Francisco&lt;/ruby>
 </code></pre>
     <p>Here, a single base run of three base characters
 		is annotated with three pinyin ruby text segments
@@ -1747,7 +1680,7 @@ The <dfn class="dfn-paneled" data-dfn-type="element" data-export id="elementdef-
 		Furthermore, it uses <code><a data-link-type="element" href="#elementdef-rp" id="ref-for-elementdef-rp⑦">rp</a></code> so that in legacy user agents the readings are in parentheses:
 
 		
-<pre lang="ja"><code class="highlight">...<c- p>&lt;</c-><c- f>ruby</c-><c- p>></c->漢<c- p>&lt;</c-><c- f>rb</c-><c- p>></c->字<c- p>&lt;</c-><c- f>rp</c-><c- p>></c->（<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->かん<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->じ<c- p>&lt;</c-><c- f>rp</c-><c- p>></c->）<c- p>&lt;/</c-><c- f>ruby</c-><c- p>></c->...
+<pre lang="ja"><code class="highlight" data-language="html">...&lt;ruby>漢&lt;rb>字&lt;rp>（&lt;rt>かん&lt;rt>じ&lt;rp>）&lt;/ruby>...
 </code></pre>
     <p>In user agents that support ruby layout,
 		the rendering omit the parentheses,
@@ -1762,11 +1695,11 @@ The <dfn class="dfn-paneled" data-dfn-type="element" data-export id="elementdef-
 		with <code><a data-link-type="element" href="#elementdef-rp" id="ref-for-elementdef-rp⑧">rp</a></code> elements as well:
 
 		
-<pre><code class="highlight"><c- p>&lt;</c-><c- f>ruby</c-><c- p>></c->
-  <c- p>&lt;</c-><c- f>rb</c-><c- p>></c->♥<c- p>&lt;</c-><c- f>rp</c-><c- p>></c->: <c- p>&lt;</c-><c- f>rt</c-><c- p>></c->Heart<c- p>&lt;</c-><c- f>rp</c-><c- p>></c->, <c- p>&lt;</c-><c- f>rtc</c-> <c- e>lang</c-><c- o>=</c-><c- s>fr</c-><c- p>></c->Cœur<c- p>&lt;/</c-><c- f>rtc</c-><c- p>>&lt;</c-><c- f>rp</c-><c- p>></c->.<c- p>&lt;/</c-><c- f>rp</c-><c- p>></c->
-  <c- p>&lt;</c-><c- f>rb</c-><c- p>></c->☘<c- p>&lt;</c-><c- f>rp</c-><c- p>></c->: <c- p>&lt;</c-><c- f>rt</c-><c- p>></c->Shamrock<c- p>&lt;</c-><c- f>rp</c-><c- p>></c->, <c- p>&lt;</c-><c- f>rtc</c-> <c- e>lang</c-><c- o>=</c-><c- s>fr</c-><c- p>></c->Trèfle<c- p>&lt;/</c-><c- f>rtc</c-><c- p>>&lt;</c-><c- f>rp</c-><c- p>></c->.<c- p>&lt;/</c-><c- f>rp</c-><c- p>></c->
-  <c- p>&lt;</c-><c- f>rb</c-><c- p>></c->✶<c- p>&lt;</c-><c- f>rp</c-><c- p>></c->: <c- p>&lt;</c-><c- f>rt</c-><c- p>></c->Star<c- p>&lt;</c-><c- f>rp</c-><c- p>></c->, <c- p>&lt;</c-><c- f>rtc</c-> <c- e>lang</c-><c- o>=</c-><c- s>fr</c-><c- p>></c->Étoile<c- p>&lt;/</c-><c- f>rtc</c-><c- p>>&lt;</c-><c- f>rp</c-><c- p>></c->.<c- p>&lt;/</c-><c- f>rp</c-><c- p>></c->
-<c- p>&lt;/</c-><c- f>ruby</c-><c- p>></c->
+<pre><code class="highlight" data-language="html">&lt;ruby>
+  &lt;rb>♥&lt;rp>: &lt;rt>Heart&lt;rp>, &lt;rtc lang=fr>Cœur&lt;/rtc>&lt;rp>.&lt;/rp>
+  &lt;rb>☘&lt;rp>: &lt;rt>Shamrock&lt;rp>, &lt;rtc lang=fr>Trèfle&lt;/rtc>&lt;rp>.&lt;/rp>
+  &lt;rb>✶&lt;rp>: &lt;rt>Star&lt;rp>, &lt;rtc lang=fr>Étoile&lt;/rtc>&lt;rp>.&lt;/rp>
+&lt;/ruby>
 </code></pre>
     <p>This would make the example render as follows in non-ruby-capable user agents:</p>
 <pre>♥: Heart, <span lang="fr">Cœur</span>. ☘: Shamrock, <span lang="fr">Trèfle</span>. ✶: Star, <span lang="fr">Étoile</span>.</pre>
@@ -1774,7 +1707,7 @@ The <dfn class="dfn-paneled" data-dfn-type="element" data-export id="elementdef-
    <h2 class="heading non-normative settled" data-level="3" id="optional-tags"><span class="secno">3. </span><span class="content">
 Optional Tags</span><a class="self-link" href="#optional-tags"></a></h2>
    <div class="advisement">
-		This section extends the <a href="https://html.spec.whatwg.org/multipage/syntax.html#optional-tags"><cite>HTML</cite> § 13.1.2.4 Optional tags</a> section of the <a data-biblio-display="inline" data-link-type="biblio" href="https://html.spec.whatwg.org/multipage/"><cite>HTML Standard</cite></a>,
+		This section extends the <a href="https://html.spec.whatwg.org/multipage/syntax.html#optional-tags"><cite>HTML</cite> § 13.1.2.4 Optional tags</a> section of the <a data-link-type="biblio" href="https://html.spec.whatwg.org/multipage/"><cite>HTML Standard</cite></a>,
 		replacing the paragraphs of that section about <code><a data-link-type="element" href="#elementdef-rt" id="ref-for-elementdef-rt①⑥">rt</a></code> and <code><a data-link-type="element" href="#elementdef-rp" id="ref-for-elementdef-rp⑨">rp</a></code>,
 		and adding two more for <code><a data-link-type="element" href="#elementdef-rb" id="ref-for-elementdef-rb①①">rb</a></code> and <code><a data-link-type="element" href="#elementdef-rtc" id="ref-for-elementdef-rtc①⑧">rtc</a></code>.
 	</div>
@@ -1798,10 +1731,10 @@ Optional Tags</span><a class="self-link" href="#optional-tags"></a></h2>
 Rendering</span><a class="self-link" href="#rendering"></a></h2>
    <div class="advisement">
     
-		This section completes the <a href="https://html.spec.whatwg.org/multipage/rendering.html#non-replaced-elements"><cite>HTML</cite> § 15.3 Non-replaced elements</a> section of the <a data-biblio-display="inline" data-link-type="biblio" href="https://html.spec.whatwg.org/multipage/"><cite>HTML Standard</cite></a>,
+		This section completes the <a href="https://html.spec.whatwg.org/multipage/rendering.html#non-replaced-elements"><cite>HTML</cite> § 15.3 Non-replaced elements</a> section of the <a data-link-type="biblio" href="https://html.spec.whatwg.org/multipage/"><cite>HTML Standard</cite></a>,
 		and in particular its <a href="https://html.spec.whatwg.org/multipage/rendering.html#phrasing-content-3"><cite>HTML</cite> § 15.3.4 Phrasing content</a> subsection,
 		with the exception of
-		the <code class="highlight">rp <c- p>{</c-> <c- k>display</c-><c- p>:</c-> none<c- p>;</c-> <c- p>}</c-></code> rule
+		the <code class="highlight" data-language="css">rp { display: none; }</code> rule
 		which belongs in the <a href="https://html.spec.whatwg.org/multipage/rendering.html#hidden-elements"><cite>HTML</cite> § 15.3.1 Hidden elements</a> subsection.
 
 
@@ -1811,25 +1744,25 @@ Rendering</span><a class="self-link" href="#rendering"></a></h2>
    </div>
    <p>The following rules are added
 	to the <a href="https://html.spec.whatwg.org/multipage/rendering.html#the-css-user-agent-style-sheet-and-presentational-hints">HTML user agent style sheet</a>:</p>
-<pre><code class="highlight">ruby <c- p>{</c-> <c- k>display</c-><c- p>:</c-> ruby<c- p>;</c-> <c- p>}</c->
-rb <c- p>{</c-> <c- k>display</c-><c- p>:</c-> ruby-base<c- p>;</c-> <c- k>white-space</c-><c- p>:</c-> nowrap<c- p>;</c-> <c- p>}</c->
-rbc <c- p>{</c-> <c- k>display</c-><c- p>:</c-> ruby-base-container<c- p>;</c-> <c- p>}</c-> <c- c>/* For compatibility with XHTML-inspired markup */</c->
-rp <c- p>{</c-> <c- k>display</c-><c- p>:</c-> none<c- p>;</c-> <c- p>}</c->
-rt <c- p>{</c-> <c- k>display</c-><c- p>:</c-> ruby-text<c- p>;</c-> <c- p>}</c->
-rtc <c- p>{</c-> <c- k>display</c-><c- p>:</c-> ruby-text-container<c- p>;</c-> <c- p>}</c->
-ruby<c- p>,</c-> rb<c- p>,</c-> rbc<c- p>,</c-> rt<c- p>,</c-> rtc <c- p>{</c-> <c- k>unicode-bidi</c-><c- p>:</c-> isolate<c- p>;</c-> <c- p>}</c->
-rtc<c- p>,</c-> rt <c- p>{</c->
-  <c- k>font-variant-east-asian</c-><c- p>:</c-> ruby<c- p>;</c->
-  <c- k>text-emphasis</c-><c- p>:</c-> none<c- p>;</c->
-  <c- k>white-space</c-><c- p>:</c-> nowrap<c- p>;</c->
-  <c- k>line-height</c-><c- p>:</c-> <c- m>1</c-><c- p>;</c->
-<c- p>}</c->
-rtc<c- p>,</c-> :not<c- p>(</c->rtc<c- p>)</c-> > rt <c- p>{</c->
-  <c- k>font-size</c-><c- p>:</c-> <c- m>50</c-><c- k>%</c-><c- p>;</c->
-<c- p>}</c->
-rtc:lang<c- p>(</c->zh-TW<c- p>),</c-> :not<c- p>(</c->rtc<c- p>)</c-> > rt:lang<c- p>(</c->zh-TW<c- p>)</c-> <c- p>{</c->
-    <c- k>font-size</c-><c- p>:</c-> <c- m>30</c-><c- k>%</c-><c- p>;</c->
-  <c- p>}</c->
+<pre><code class="highlight" data-language="css">ruby { display: ruby; }
+rb { display: ruby-base; white-space: nowrap; }
+rbc { display: ruby-base-container; } /* For compatibility with XHTML-inspired markup */
+rp { display: none; }
+rt { display: ruby-text; }
+rtc { display: ruby-text-container; }
+ruby, rb, rbc, rt, rtc { unicode-bidi: isolate; }
+rtc, rt {
+  font-variant-east-asian: ruby;
+  text-emphasis: none;
+  white-space: nowrap;
+  line-height: 1;
+}
+rtc, :not(rtc) > rt {
+  font-size: 50%;
+}
+rtc:lang(zh-TW), :not(rtc) > rt:lang(zh-TW) {
+    font-size: 30%;
+  }
 </code></pre>
    <h2 class="heading settled" data-level="5" id="conforming-features"><span class="secno">5. </span><span class="content">
 Conforming Features </span><a class="self-link" href="#conforming-features"></a></h2>
@@ -1902,11 +1835,11 @@ Text search</span><a class="self-link" href="#search"></a></h3>
 		would typically expect to find a match.
 
 		
-<pre><code class="highlight"><c- p>&lt;</c-><c- f>ruby</c-><c- p>>&lt;</c-><c- f>rb</c-><c- p>></c->東<c- p>&lt;</c-><c- f>rb</c-><c- p>></c->京<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->とう<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->きょう<c- p>&lt;/</c-><c- f>ruby</c-><c- p>></c->に行く。
+<pre><code class="highlight" data-language="html">&lt;ruby>&lt;rb>東&lt;rb>京&lt;rt>とう&lt;rt>きょう&lt;/ruby>に行く。
 </code></pre>
-<pre><code class="highlight"><c- p>&lt;</c-><c- f>ruby</c-><c- p>>&lt;</c-><c- f>rb</c-><c- p>></c->東<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->とう<c- p>&lt;</c-><c- f>rb</c-><c- p>></c->京<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->きょう<c- p>&lt;/</c-><c- f>ruby</c-><c- p>></c->に行く。
+<pre><code class="highlight" data-language="html">&lt;ruby>&lt;rb>東&lt;rt>とう&lt;rb>京&lt;rt>きょう&lt;/ruby>に行く。
 </code></pre>
-<pre><code class="highlight"><c- p>&lt;</c-><c- f>ruby</c-><c- p>>&lt;</c-><c- f>rb</c-><c- p>></c->東<c- p>&lt;</c-><c- f>rb</c-><c- p>></c->京<c- p>&lt;</c-><c- f>rp</c-><c- p>></c->（<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->とう<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->きょう<c- p>&lt;</c-><c- f>rp</c-><c- p>></c->）<c- p>&lt;/</c-><c- f>ruby</c-><c- p>></c->に行く。
+<pre><code class="highlight" data-language="html">&lt;ruby>&lt;rb>東&lt;rb>京&lt;rp>（&lt;rt>とう&lt;rt>きょう&lt;rp>）&lt;/ruby>に行く。
 </code></pre>
     <p>This is expectation is not only present when searching for the word in isolation,
 		but also when combined with surrounding text,
@@ -1955,9 +1888,9 @@ Copy &amp; Pasting</span><a class="self-link" href="#copy-paste"></a></h3>
 				and pasting into a <code><a data-link-type="element" href="https://html.spec.whatwg.org/multipage/form-elements.html#the-textarea-element" id="ref-for-the-textarea-element">textarea</a></code>:
 
 				
-<pre><code class="highlight">My name is <c- p>&lt;</c-><c- f>ruby</c-><c- p>>&lt;</c-><c- f>rb</c-><c- p>></c->網<c- p>&lt;</c-><c- f>rb</c-><c- p>></c->本<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->あみ<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->もと<c- p>&lt;/</c-><c- f>ruby</c-><c- p>></c->
+<pre><code class="highlight" data-language="html">My name is &lt;ruby>&lt;rb>網&lt;rb>本&lt;rt>あみ&lt;rt>もと&lt;/ruby>
 </code></pre>
-<pre><code class="highlight">My name is <c- p>&lt;</c-><c- f>ruby</c-><c- p>>&lt;</c-><c- f>rb</c-><c- p>></c->網<c- p>&lt;</c-><c- f>rb</c-><c- p>></c->本<c- p>&lt;</c-><c- f>rp</c-><c- p>></c->(<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->あみ<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->もと<c- p>&lt;</c-><c- f>rp</c-><c- p>></c->)<c- p>&lt;/</c-><c- f>ruby</c-><c- p>></c->
+<pre><code class="highlight" data-language="html">My name is &lt;ruby>&lt;rb>網&lt;rb>本&lt;rp>(&lt;rt>あみ&lt;rt>もと&lt;rp>)&lt;/ruby>
 </code></pre>
       <p>Either of <q>My name is 網本</q> or <q>My name is 網本(あみもと)</q>
 				could be expected.
@@ -1981,7 +1914,7 @@ Editorial Tweaks to HTML</span><a class="self-link" href="#html-tweaks"></a></h2
    <p><i>This section is non-normative</i></p>
    <p>In complement to the normative statements made in the main body of this specification,
 	this section details additional editorial changes
-	that would be desirable to make to the <a data-biblio-display="inline" data-link-type="biblio" href="https://html.spec.whatwg.org/multipage/"><cite>HTML Standard</cite></a>
+	that would be desirable to make to the <a data-link-type="biblio" href="https://html.spec.whatwg.org/multipage/"><cite>HTML Standard</cite></a>
 	in order to make it fully align it with what is covered here.</p>
    <ul class="non-normative">
     <li>
@@ -2041,7 +1974,7 @@ Editorial Tweaks to HTML</span><a class="self-link" href="#html-tweaks"></a></h2
 						
         <td>Ruby annotations
 						
-        <td><code class="highlight"><c- p>&lt;</c-><c- f>ruby</c-><c- p>></c->​<c- p>&lt;</c-><c- f>rb</c-><c- p>></c->​旧<c- p>&lt;</c-><c- f>rb</c-><c- p>></c->​金<c- p>&lt;</c-><c- f>rb</c-><c- p>></c->​山<c- p>&lt;</c-><c- f>rp</c-><c- p>></c->​ (<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->​jiù<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->​jīn<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->​shān<c- p>&lt;</c-><c- f>rtc</c-><c- p>></c->​<c- p>&lt;</c-><c- f>rp</c-><c- p>></c->​: <c- p>&lt;/</c-><c- f>rp</c-><c- p>></c->​San Francisco<c- p>&lt;/</c-><c- f>rtc</c-><c- p>></c->​<c- p>&lt;</c-><c- f>rp</c-><c- p>></c->​)<c- p>&lt;/</c-><c- f>ruby</c-><c- p>></c-></code>
+        <td><code class="highlight" data-language="html">&lt;ruby>​&lt;rb>​旧&lt;rb>​金&lt;rb>​山&lt;rp>​ (&lt;rt>​jiù&lt;rt>​jīn&lt;rt>​shān&lt;rtc>​&lt;rp>​: &lt;/rp>​San Francisco&lt;/rtc>​&lt;rp>​)&lt;/ruby></code>
 			
      </table>
     <li>
@@ -2189,9 +2122,9 @@ Editorial Tweaks to HTML</span><a class="self-link" href="#html-tweaks"></a></h2
 Appendix B:
 Comparison With The HTML Standard</span><a class="self-link" href="#diff-html"></a></h2>
    <p><i>This section is non-normative</i></p>
-   <p class="note" role="note"><span class="marker">Note:</span> This comparison is based on the state of the <a data-biblio-display="inline" data-link-type="biblio" href="https://html.spec.whatwg.org/multipage/"><cite>HTML Standard</cite></a>
+   <p class="note" role="note"><span class="marker">Note:</span> This comparison is based on the state of the <a data-link-type="biblio" href="https://html.spec.whatwg.org/multipage/"><cite>HTML Standard</cite></a>
 	at the time of writing this document.
-	If the <a data-biblio-display="inline" data-link-type="biblio" href="https://html.spec.whatwg.org/multipage/"><cite>HTML Standard</cite></a> adopts some or all of the changes described here,
+	If the <a data-link-type="biblio" href="https://html.spec.whatwg.org/multipage/"><cite>HTML Standard</cite></a> adopts some or all of the changes described here,
 	or otherwise evolves its handling of ruby,
 	this section is expected to be updated accordingly,
 	but there could be a delay before this happens.</p>
@@ -2211,10 +2144,10 @@ Comparison With The HTML Standard</span><a class="self-link" href="#diff-html"><
 			their respective annotations:
 
 			
-<pre><code class="highlight"><c- p>&lt;</c-><c- f>ruby</c-><c- p>></c->
-  <c- p>&lt;</c-><c- f>rb</c-><c- p>></c->…<c- p>&lt;</c-><c- f>rb</c-><c- p>></c->…<c- p>&lt;</c-><c- f>rb</c-><c- p>></c->…
-  <c- p>&lt;</c-><c- f>rt</c-><c- p>></c->…<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->…<c- p>&lt;</c-><c- f>rt</c-><c- p>></c->…
-<c- p>&lt;/</c-><c- f>ruby</c-><c- p>></c->
+<pre><code class="highlight" data-language="html">&lt;ruby>
+  &lt;rb>…&lt;rb>…&lt;rb>…
+  &lt;rt>…&lt;rt>…&lt;rt>…
+&lt;/ruby>
 </code></pre>
      <p>Without <code><a data-link-type="element" href="#elementdef-rb" id="ref-for-elementdef-rb②⑥">rb</a></code> and <a data-link-type="dfn" href="#tabular-markup" id="ref-for-tabular-markup">tabular markup</a>,
 			in order to have the individual base/annotation pairing
@@ -2242,7 +2175,7 @@ Comparison With The HTML Standard</span><a class="self-link" href="#diff-html"><
 					The ability to associate multiple consecutive <code><a data-link-type="element" href="#elementdef-rt" id="ref-for-elementdef-rt③③">rt</a></code> elements with the preceding base text segment
 					without using explicit annotation containers
 					is dropped.
-					This pattern does not have interoperable implementations with the semantics intended by the <a data-biblio-display="inline" data-link-type="biblio" href="https://html.spec.whatwg.org/multipage/"><cite>HTML Standard</cite></a>,
+					This pattern does not have interoperable implementations with the semantics intended by the <a data-link-type="biblio" href="https://html.spec.whatwg.org/multipage/"><cite>HTML Standard</cite></a>,
 					and is in tension with <a data-link-type="dfn" href="#tabular-markup" id="ref-for-tabular-markup①">tabular markup</a>.
 
 
@@ -2262,12 +2195,12 @@ Comparison With The HTML Standard</span><a class="self-link" href="#diff-html"><
 					but could not be with nested ruby.
 
 
-       <p>Nested ruby as defined in the <a data-biblio-display="inline" data-link-type="biblio" href="https://html.spec.whatwg.org/multipage/"><cite>HTML Standard</cite></a> also does not have interoperable implementations
+       <p>Nested ruby as defined in the <a data-link-type="biblio" href="https://html.spec.whatwg.org/multipage/"><cite>HTML Standard</cite></a> also does not have interoperable implementations
 					beyond the ordinary semantics of nesting,
-					and is at odds with the layout model of <a data-biblio-display="inline" data-link-type="biblio" href="https://drafts.csswg.org/css-ruby-1/"><cite>CSS Ruby Annotation Layout Module Level 1</cite></a>.</p>
+					and is at odds with the layout model of <a data-link-type="biblio" href="https://drafts.csswg.org/css-ruby-1/"><cite>CSS Ruby Annotation Layout Module Level 1</cite></a>.</p>
      </ul>
    </ol>
-   <p>A <a data-biblio-display="inline" data-link-type="biblio" href="https://fantasai.inkedblade.net/weblog/2011/ruby/">2011 blog post by fantasai</a> explains in more details
+   <p>A <a data-link-type="biblio" href="https://fantasai.inkedblade.net/weblog/2011/ruby/">2011 blog post by fantasai</a> explains in more details
 	these requirements and resulting design choices.</p>
    <h2 class="heading no-num settled" id="sec"><span class="content">
 Appendix C:
@@ -2337,11 +2270,11 @@ Acknowledgements</span><a class="self-link" href="#ack"></a></h2>
 	We would like to thank the contributors to all these sources, notably:</p>
    <ul>
     <li data-md>
-     <p>The many <a href="https://html.spec.whatwg.org/multipage/acknowledgements.html#ipr">editors and contributors</a> of the <a data-biblio-display="inline" data-link-type="biblio" href="https://html.spec.whatwg.org/multipage/"><cite>HTML Standard</cite></a></p>
+     <p>The many <a href="https://html.spec.whatwg.org/multipage/acknowledgements.html#ipr">editors and contributors</a> of the <a data-link-type="biblio" href="https://html.spec.whatwg.org/multipage/"><cite>HTML Standard</cite></a></p>
     <li data-md>
      <p>Robin Berjon, editor of the previous version of <a href="https://www.w3.org/TR/2014/NOTE-html-ruby-extensions-20140204/">W3C HTML Ruby Markup Extensions</a></p>
     <li data-md>
-     <p>The editors and <a href="https://www.w3.org/TR/ruby/#ack">contributors</a> of <a data-biblio-display="inline" data-link-type="biblio" href="https://www.w3.org/TR/ruby/"><cite>Ruby Annotation</cite></a></p>
+     <p>The editors and <a href="https://www.w3.org/TR/ruby/#ack">contributors</a> of <a data-link-type="biblio" href="https://www.w3.org/TR/ruby/"><cite>Ruby Annotation</cite></a></p>
    </ul>
    <p>In addition,
 	none of this would be possible without the expert input,
@@ -2351,9 +2284,9 @@ Acknowledgements</span><a class="self-link" href="#ack"></a></h2>
 	notably:</p>
    <ul>
     <li data-md>
-     <p>The many contributors to <a data-biblio-display="inline" data-link-type="biblio" href="https://w3c.github.io/jlreq/"><cite>Requirements for Japanese Text Layout 日本語組版処理の要件(日本語版)</cite></a></p>
+     <p>The many contributors to <a data-link-type="biblio" href="https://w3c.github.io/jlreq/"><cite>Requirements for Japanese Text Layout 日本語組版処理の要件(日本語版)</cite></a></p>
     <li data-md>
-     <p>The many contributors to <a data-biblio-display="inline" data-link-type="biblio" href="https://www.w3.org/International/clreq/"><cite>Requirements for Chinese Text Layout - 中文排版需求</cite></a></p>
+     <p>The many contributors to <a data-link-type="biblio" href="https://www.w3.org/International/clreq/"><cite>Requirements for Chinese Text Layout - 中文排版需求</cite></a></p>
     <li data-md>
      <p>Richard Ishida</p>
     <li data-md>
@@ -2392,7 +2325,7 @@ Changes since the 04 February 2014 <cite>W3C HTML Ruby Markup Extensions</cite> 
 	has been extensively reworked.</p>
    <p>The <a href="https://www.w3.org/TR/2014/NOTE-html-ruby-extensions-20140204/#parsing-changes">parsing changes</a> proposed in the 2014 Working Group Note
 	are no longer discussed here
-	as they have since been adopted by the <a data-biblio-display="inline" data-link-type="biblio" href="https://html.spec.whatwg.org/multipage/"><cite>HTML Standard</cite></a>.</p>
+	as they have since been adopted by the <a data-link-type="biblio" href="https://html.spec.whatwg.org/multipage/"><cite>HTML Standard</cite></a>.</p>
    <h2 class="heading no-num settled" id="cr-exit-criteria"><span class="content">
 Appendix G:
 CR exit criteria</span><a class="self-link" href="#cr-exit-criteria"></a></h2>
@@ -2583,7 +2516,7 @@ CR exit criteria</span><a class="self-link" href="#cr-exit-criteria"></a></h2>
    <dt id="biblio-clreq">[CLREQ]
    <dd>Fuqiao Xue; Richard Ishida. <a href="https://www.w3.org/International/clreq/"><cite>Requirements for Chinese Text Layout - 中文排版需求</cite></a>. URL: <a href="https://www.w3.org/International/clreq/">https://www.w3.org/International/clreq/</a>
    <dt id="biblio-css-display-4">[CSS-DISPLAY-4]
-   <dd>Elika Etemad; Tab Atkins Jr.. <a href="https://drafts.csswg.org/css-display-4/"><cite>CSS Display Module Level 4</cite></a>. URL: <a href="https://drafts.csswg.org/css-display-4/">https://drafts.csswg.org/css-display-4/</a>
+   <dd>Tab Atkins Jr.; Elika Etemad. <a href="https://drafts.csswg.org/css-display-4/"><cite>CSS Display Module Level 4</cite></a>. URL: <a href="https://drafts.csswg.org/css-display-4/">https://drafts.csswg.org/css-display-4/</a>
    <dt id="biblio-css-ruby-1">[CSS-RUBY-1]
    <dd>Elika Etemad; et al. <a href="https://drafts.csswg.org/css-ruby-1/"><cite>CSS Ruby Annotation Layout Module Level 1</cite></a>. URL: <a href="https://drafts.csswg.org/css-ruby-1/">https://drafts.csswg.org/css-ruby-1/</a>
    <dt id="biblio-jlreq">[JLREQ]
@@ -2597,7 +2530,7 @@ CR exit criteria</span><a class="self-link" href="#cr-exit-criteria"></a></h2>
    <dt id="biblio-simple-ruby">[SIMPLE-RUBY]
    <dd>Florian Rivoal; Atsushi Shimono; Richard Ishida. <a href="https://w3c.github.io/simple-ruby/"><cite>Rules for Simple Placement of Japanese Ruby</cite></a>. URL: <a href="https://w3c.github.io/simple-ruby/">https://w3c.github.io/simple-ruby/</a>
    <dt id="biblio-string-search">[STRING-SEARCH]
-   <dd>Addison Phillips; Fuqiao Xue. <a href="https://w3c.github.io/string-search/"><cite>String Searching</cite></a>. URL: <a href="https://w3c.github.io/string-search/">https://w3c.github.io/string-search/</a>
+   <dd>Addison Phillips; Fuqiao Xue. <a href="https://www.w3.org/International/string-search/"><cite>String Searching</cite></a>. URL: <a href="https://www.w3.org/International/string-search/">https://www.w3.org/International/string-search/</a>
    <dt id="biblio-unified-ruby">[UNIFIED-RUBY]
    <dd>Elika J. Etemad. <a href="https://fantasai.inkedblade.net/weblog/2011/ruby/"><cite>Towards a Unified Ruby Model</cite></a>. URL: <a href="https://fantasai.inkedblade.net/weblog/2011/ruby/">https://fantasai.inkedblade.net/weblog/2011/ruby/</a>
   </dl>
@@ -2802,40 +2735,40 @@ function parseHTML(markup) {
 {
 let dfnPanelData = {
 "05b9936d": {"dfnID":"05b9936d","dfnText":"find-in-page","external":true,"refSections":[{"refs":[{"id":"ref-for-find-in-page-2"}],"title":"6.1. \nText search"}],"url":"https://html.spec.whatwg.org/multipage/interaction.html#find-in-page-2"},
-"073cf09c": {"dfnID":"073cf09c","dfnText":"represent","external":true,"refSections":[{"refs":[{"id":"ref-for-represents"},{"id":"ref-for-represents\u2460"},{"id":"ref-for-represents\u2461"},{"id":"ref-for-represents\u2462"}],"title":"2.1. \nThe ruby element"},{"refs":[{"id":"ref-for-represents\u2463"},{"id":"ref-for-represents\u2464"}],"title":"2.2. \nThe rb element"},{"refs":[{"id":"ref-for-represents\u2465"},{"id":"ref-for-represents\u2466"}],"title":"2.3. \nThe rt element"},{"refs":[{"id":"ref-for-represents\u2467"},{"id":"ref-for-represents\u2468"}],"title":"2.4. \nThe rtc element"},{"refs":[{"id":"ref-for-represents\u2460\u24ea"}],"title":"2.5. \nThe rp element"}],"url":"https://html.spec.whatwg.org/multipage/dom.html#represents"},
-"1236ac1a": {"dfnID":"1236ac1a","dfnText":"flow content","external":true,"refSections":[{"refs":[{"id":"ref-for-flow-content-2"}],"title":"2.1. \nThe ruby element"},{"refs":[{"id":"ref-for-flow-content-2\u2460"}],"title":"\nAppendix A:\nEditorial Tweaks to HTML"}],"url":"https://html.spec.whatwg.org/multipage/dom.html#flow-content-2"},
+"073cf09c": {"dfnID":"073cf09c","dfnText":"represent","external":true,"refSections":[{"refs":[{"id":"ref-for-represents"},{"id":"ref-for-represents①"},{"id":"ref-for-represents②"},{"id":"ref-for-represents③"}],"title":"2.1. \nThe ruby element"},{"refs":[{"id":"ref-for-represents④"},{"id":"ref-for-represents⑤"}],"title":"2.2. \nThe rb element"},{"refs":[{"id":"ref-for-represents⑥"},{"id":"ref-for-represents⑦"}],"title":"2.3. \nThe rt element"},{"refs":[{"id":"ref-for-represents⑧"},{"id":"ref-for-represents⑨"}],"title":"2.4. \nThe rtc element"},{"refs":[{"id":"ref-for-represents①⓪"}],"title":"2.5. \nThe rp element"}],"url":"https://html.spec.whatwg.org/multipage/dom.html#represents"},
+"1236ac1a": {"dfnID":"1236ac1a","dfnText":"flow content","external":true,"refSections":[{"refs":[{"id":"ref-for-flow-content-2"}],"title":"2.1. \nThe ruby element"},{"refs":[{"id":"ref-for-flow-content-2①"}],"title":"\nAppendix A:\nEditorial Tweaks to HTML"}],"url":"https://html.spec.whatwg.org/multipage/dom.html#flow-content-2"},
 "19a86e72": {"dfnID":"19a86e72","dfnText":"ruby-base","external":true,"refSections":[{"refs":[{"id":"ref-for-valdef-display-ruby-base"}],"title":"\nAppendix A:\nEditorial Tweaks to HTML"}],"url":"https://drafts.csswg.org/css-ruby-1/#valdef-display-ruby-base"},
 "2cb0b95d": {"dfnID":"2cb0b95d","dfnText":"alternate","external":true,"refSections":[{"refs":[{"id":"ref-for-valdef-ruby-position-alternate"}],"title":"\nAppendix A:\nEditorial Tweaks to HTML"}],"url":"https://drafts.csswg.org/css-ruby-1/#valdef-ruby-position-alternate"},
-"2ffaee93": {"dfnID":"2ffaee93","dfnText":"end tags","external":true,"refSections":[{"refs":[{"id":"ref-for-syntax-end-tag"},{"id":"ref-for-syntax-end-tag\u2460"},{"id":"ref-for-syntax-end-tag\u2461"},{"id":"ref-for-syntax-end-tag\u2462"}],"title":"3. \nOptional Tags"}],"url":"https://html.spec.whatwg.org/multipage/syntax.html#syntax-end-tag"},
-"317acf49": {"dfnID":"317acf49","dfnText":"DOM interface","external":true,"refSections":[{"refs":[{"id":"ref-for-concept-element-dom"}],"title":"2.1. \nThe ruby element"},{"refs":[{"id":"ref-for-concept-element-dom\u2460"}],"title":"2.2. \nThe rb element"},{"refs":[{"id":"ref-for-concept-element-dom\u2461"}],"title":"2.3. \nThe rt element"},{"refs":[{"id":"ref-for-concept-element-dom\u2462"}],"title":"2.4. \nThe rtc element"},{"refs":[{"id":"ref-for-concept-element-dom\u2463"}],"title":"2.5. \nThe rp element"}],"url":"https://html.spec.whatwg.org/multipage/dom.html#concept-element-dom"},
-"3c915747": {"dfnID":"3c915747","dfnText":"contexts in which this element can be used","external":true,"refSections":[{"refs":[{"id":"ref-for-concept-element-contexts"}],"title":"2.1. \nThe ruby element"},{"refs":[{"id":"ref-for-concept-element-contexts\u2460"}],"title":"2.2. \nThe rb element"},{"refs":[{"id":"ref-for-concept-element-contexts\u2461"}],"title":"2.3. \nThe rt element"},{"refs":[{"id":"ref-for-concept-element-contexts\u2462"}],"title":"2.4. \nThe rtc element"},{"refs":[{"id":"ref-for-concept-element-contexts\u2463"}],"title":"2.5. \nThe rp element"}],"url":"https://html.spec.whatwg.org/multipage/dom.html#concept-element-contexts"},
-"5fd912e7": {"dfnID":"5fd912e7","dfnText":"accessibility considerations","external":true,"refSections":[{"refs":[{"id":"ref-for-concept-element-accessibility-considerations"}],"title":"2.1. \nThe ruby element"},{"refs":[{"id":"ref-for-concept-element-accessibility-considerations\u2460"}],"title":"2.3. \nThe rt element"},{"refs":[{"id":"ref-for-concept-element-accessibility-considerations\u2461"}],"title":"2.5. \nThe rp element"}],"url":"https://html.spec.whatwg.org/multipage/dom.html#concept-element-accessibility-considerations"},
-"62ac5b1c": {"dfnID":"62ac5b1c","dfnText":"text","external":true,"refSections":[{"refs":[{"id":"ref-for-text-content"}],"title":"2.5. \nThe rp element"},{"refs":[{"id":"ref-for-text-content\u2460"}],"title":"\nAppendix A:\nEditorial Tweaks to HTML"}],"url":"https://html.spec.whatwg.org/multipage/dom.html#text-content"},
+"2ffaee93": {"dfnID":"2ffaee93","dfnText":"end tags","external":true,"refSections":[{"refs":[{"id":"ref-for-syntax-end-tag"},{"id":"ref-for-syntax-end-tag①"},{"id":"ref-for-syntax-end-tag②"},{"id":"ref-for-syntax-end-tag③"}],"title":"3. \nOptional Tags"}],"url":"https://html.spec.whatwg.org/multipage/syntax.html#syntax-end-tag"},
+"317acf49": {"dfnID":"317acf49","dfnText":"DOM interface","external":true,"refSections":[{"refs":[{"id":"ref-for-concept-element-dom"}],"title":"2.1. \nThe ruby element"},{"refs":[{"id":"ref-for-concept-element-dom①"}],"title":"2.2. \nThe rb element"},{"refs":[{"id":"ref-for-concept-element-dom②"}],"title":"2.3. \nThe rt element"},{"refs":[{"id":"ref-for-concept-element-dom③"}],"title":"2.4. \nThe rtc element"},{"refs":[{"id":"ref-for-concept-element-dom④"}],"title":"2.5. \nThe rp element"}],"url":"https://html.spec.whatwg.org/multipage/dom.html#concept-element-dom"},
+"3c915747": {"dfnID":"3c915747","dfnText":"contexts in which this element can be used","external":true,"refSections":[{"refs":[{"id":"ref-for-concept-element-contexts"}],"title":"2.1. \nThe ruby element"},{"refs":[{"id":"ref-for-concept-element-contexts①"}],"title":"2.2. \nThe rb element"},{"refs":[{"id":"ref-for-concept-element-contexts②"}],"title":"2.3. \nThe rt element"},{"refs":[{"id":"ref-for-concept-element-contexts③"}],"title":"2.4. \nThe rtc element"},{"refs":[{"id":"ref-for-concept-element-contexts④"}],"title":"2.5. \nThe rp element"}],"url":"https://html.spec.whatwg.org/multipage/dom.html#concept-element-contexts"},
+"5fd912e7": {"dfnID":"5fd912e7","dfnText":"accessibility considerations","external":true,"refSections":[{"refs":[{"id":"ref-for-concept-element-accessibility-considerations"}],"title":"2.1. \nThe ruby element"},{"refs":[{"id":"ref-for-concept-element-accessibility-considerations①"}],"title":"2.3. \nThe rt element"},{"refs":[{"id":"ref-for-concept-element-accessibility-considerations②"}],"title":"2.5. \nThe rp element"}],"url":"https://html.spec.whatwg.org/multipage/dom.html#concept-element-accessibility-considerations"},
+"62ac5b1c": {"dfnID":"62ac5b1c","dfnText":"text","external":true,"refSections":[{"refs":[{"id":"ref-for-text-content"}],"title":"2.5. \nThe rp element"},{"refs":[{"id":"ref-for-text-content①"}],"title":"\nAppendix A:\nEditorial Tweaks to HTML"}],"url":"https://html.spec.whatwg.org/multipage/dom.html#text-content"},
 "6311ff7c": {"dfnID":"6311ff7c","dfnText":"query","external":true,"refSections":[{"refs":[{"id":"ref-for-fip-query"}],"title":"6.1. \nText search"}],"url":"https://html.spec.whatwg.org/multipage/interaction.html#fip-query"},
-"68675e70": {"dfnID":"68675e70","dfnText":"content attributes","external":true,"refSections":[{"refs":[{"id":"ref-for-concept-element-attributes"}],"title":"2.1. \nThe ruby element"},{"refs":[{"id":"ref-for-concept-element-attributes\u2460"}],"title":"2.2. \nThe rb element"},{"refs":[{"id":"ref-for-concept-element-attributes\u2461"}],"title":"2.3. \nThe rt element"},{"refs":[{"id":"ref-for-concept-element-attributes\u2462"}],"title":"2.4. \nThe rtc element"},{"refs":[{"id":"ref-for-concept-element-attributes\u2463"}],"title":"2.5. \nThe rp element"}],"url":"https://html.spec.whatwg.org/multipage/dom.html#concept-element-attributes"},
-"88766833": {"dfnID":"88766833","dfnText":"content model","external":true,"refSections":[{"refs":[{"id":"ref-for-concept-element-content-model"}],"title":"2.1. \nThe ruby element"},{"refs":[{"id":"ref-for-concept-element-content-model\u2460"}],"title":"2.2. \nThe rb element"},{"refs":[{"id":"ref-for-concept-element-content-model\u2461"}],"title":"2.3. \nThe rt element"},{"refs":[{"id":"ref-for-concept-element-content-model\u2462"}],"title":"2.4. \nThe rtc element"},{"refs":[{"id":"ref-for-concept-element-content-model\u2463"}],"title":"2.5. \nThe rp element"}],"url":"https://html.spec.whatwg.org/multipage/dom.html#concept-element-content-model"},
-"8fc74046": {"dfnID":"8fc74046","dfnText":"global attributes","external":true,"refSections":[{"refs":[{"id":"ref-for-global-attributes"}],"title":"2.1. \nThe ruby element"},{"refs":[{"id":"ref-for-global-attributes\u2460"}],"title":"2.2. \nThe rb element"},{"refs":[{"id":"ref-for-global-attributes\u2461"}],"title":"2.3. \nThe rt element"},{"refs":[{"id":"ref-for-global-attributes\u2462"}],"title":"2.4. \nThe rtc element"},{"refs":[{"id":"ref-for-global-attributes\u2463"}],"title":"2.5. \nThe rp element"},{"refs":[{"id":"ref-for-global-attributes\u2464"},{"id":"ref-for-global-attributes\u2465"},{"id":"ref-for-global-attributes\u2466"},{"id":"ref-for-global-attributes\u2467"},{"id":"ref-for-global-attributes\u2468"}],"title":"\nAppendix A:\nEditorial Tweaks to HTML"}],"url":"https://html.spec.whatwg.org/multipage/dom.html#global-attributes"},
+"68675e70": {"dfnID":"68675e70","dfnText":"content attributes","external":true,"refSections":[{"refs":[{"id":"ref-for-concept-element-attributes"}],"title":"2.1. \nThe ruby element"},{"refs":[{"id":"ref-for-concept-element-attributes①"}],"title":"2.2. \nThe rb element"},{"refs":[{"id":"ref-for-concept-element-attributes②"}],"title":"2.3. \nThe rt element"},{"refs":[{"id":"ref-for-concept-element-attributes③"}],"title":"2.4. \nThe rtc element"},{"refs":[{"id":"ref-for-concept-element-attributes④"}],"title":"2.5. \nThe rp element"}],"url":"https://html.spec.whatwg.org/multipage/dom.html#concept-element-attributes"},
+"88766833": {"dfnID":"88766833","dfnText":"content model","external":true,"refSections":[{"refs":[{"id":"ref-for-concept-element-content-model"}],"title":"2.1. \nThe ruby element"},{"refs":[{"id":"ref-for-concept-element-content-model①"}],"title":"2.2. \nThe rb element"},{"refs":[{"id":"ref-for-concept-element-content-model②"}],"title":"2.3. \nThe rt element"},{"refs":[{"id":"ref-for-concept-element-content-model③"}],"title":"2.4. \nThe rtc element"},{"refs":[{"id":"ref-for-concept-element-content-model④"}],"title":"2.5. \nThe rp element"}],"url":"https://html.spec.whatwg.org/multipage/dom.html#concept-element-content-model"},
+"8fc74046": {"dfnID":"8fc74046","dfnText":"global attributes","external":true,"refSections":[{"refs":[{"id":"ref-for-global-attributes"}],"title":"2.1. \nThe ruby element"},{"refs":[{"id":"ref-for-global-attributes①"}],"title":"2.2. \nThe rb element"},{"refs":[{"id":"ref-for-global-attributes②"}],"title":"2.3. \nThe rt element"},{"refs":[{"id":"ref-for-global-attributes③"}],"title":"2.4. \nThe rtc element"},{"refs":[{"id":"ref-for-global-attributes④"}],"title":"2.5. \nThe rp element"},{"refs":[{"id":"ref-for-global-attributes⑤"},{"id":"ref-for-global-attributes⑥"},{"id":"ref-for-global-attributes⑦"},{"id":"ref-for-global-attributes⑧"},{"id":"ref-for-global-attributes⑨"}],"title":"\nAppendix A:\nEditorial Tweaks to HTML"}],"url":"https://html.spec.whatwg.org/multipage/dom.html#global-attributes"},
 "annotation-pairing": {"dfnID":"annotation-pairing","dfnText":"annotation pairing","external":false,"refSections":[],"url":"#annotation-pairing"},
-"b08d0bb2": {"dfnID":"b08d0bb2","dfnText":"HTMLElement","external":true,"refSections":[{"refs":[{"id":"ref-for-htmlelement"}],"title":"2.1. \nThe ruby element"},{"refs":[{"id":"ref-for-htmlelement\u2460"}],"title":"2.2. \nThe rb element"},{"refs":[{"id":"ref-for-htmlelement\u2461"}],"title":"2.3. \nThe rt element"},{"refs":[{"id":"ref-for-htmlelement\u2462"}],"title":"2.4. \nThe rtc element"},{"refs":[{"id":"ref-for-htmlelement\u2463"}],"title":"2.5. \nThe rp element"},{"refs":[{"id":"ref-for-htmlelement\u2464"},{"id":"ref-for-htmlelement\u2465"},{"id":"ref-for-htmlelement\u2466"},{"id":"ref-for-htmlelement\u2467"},{"id":"ref-for-htmlelement\u2468"},{"id":"ref-for-htmlelement\u2460\u24ea"},{"id":"ref-for-htmlelement\u2460\u2460"}],"title":"\nAppendix A:\nEditorial Tweaks to HTML"}],"url":"https://html.spec.whatwg.org/multipage/dom.html#htmlelement"},
+"b08d0bb2": {"dfnID":"b08d0bb2","dfnText":"HTMLElement","external":true,"refSections":[{"refs":[{"id":"ref-for-htmlelement"}],"title":"2.1. \nThe ruby element"},{"refs":[{"id":"ref-for-htmlelement①"}],"title":"2.2. \nThe rb element"},{"refs":[{"id":"ref-for-htmlelement②"}],"title":"2.3. \nThe rt element"},{"refs":[{"id":"ref-for-htmlelement③"}],"title":"2.4. \nThe rtc element"},{"refs":[{"id":"ref-for-htmlelement④"}],"title":"2.5. \nThe rp element"},{"refs":[{"id":"ref-for-htmlelement⑤"},{"id":"ref-for-htmlelement⑥"},{"id":"ref-for-htmlelement⑦"},{"id":"ref-for-htmlelement⑧"},{"id":"ref-for-htmlelement⑨"},{"id":"ref-for-htmlelement①⓪"},{"id":"ref-for-htmlelement①①"}],"title":"\nAppendix A:\nEditorial Tweaks to HTML"}],"url":"https://html.spec.whatwg.org/multipage/dom.html#htmlelement"},
 "cb3fd7c7": {"dfnID":"cb3fd7c7","dfnText":"inter-element whitespace","external":true,"refSections":[{"refs":[{"id":"ref-for-inter-element-whitespace"}],"title":"2.1.1. \nRuby Segmentation and Pairing"}],"url":"https://html.spec.whatwg.org/multipage/dom.html#inter-element-whitespace"},
-"d54eeea2": {"dfnID":"d54eeea2","dfnText":"palpable content","external":true,"refSections":[{"refs":[{"id":"ref-for-palpable-content-2"}],"title":"2.1. \nThe ruby element"},{"refs":[{"id":"ref-for-palpable-content-2\u2460"}],"title":"\nAppendix A:\nEditorial Tweaks to HTML"}],"url":"https://html.spec.whatwg.org/multipage/dom.html#palpable-content-2"},
+"d54eeea2": {"dfnID":"d54eeea2","dfnText":"palpable content","external":true,"refSections":[{"refs":[{"id":"ref-for-palpable-content-2"}],"title":"2.1. \nThe ruby element"},{"refs":[{"id":"ref-for-palpable-content-2①"}],"title":"\nAppendix A:\nEditorial Tweaks to HTML"}],"url":"https://html.spec.whatwg.org/multipage/dom.html#palpable-content-2"},
 "dd21c139": {"dfnID":"dd21c139","dfnText":"ruby-position","external":true,"refSections":[{"refs":[{"id":"ref-for-propdef-ruby-position"}],"title":"\nAppendix A:\nEditorial Tweaks to HTML"}],"url":"https://drafts.csswg.org/css-ruby-1/#propdef-ruby-position"},
-"dfc4f7e7": {"dfnID":"dfc4f7e7","dfnText":"categories","external":true,"refSections":[{"refs":[{"id":"ref-for-concept-element-categories"}],"title":"2.1. \nThe ruby element"},{"refs":[{"id":"ref-for-concept-element-categories\u2460"}],"title":"2.2. \nThe rb element"},{"refs":[{"id":"ref-for-concept-element-categories\u2461"}],"title":"2.3. \nThe rt element"},{"refs":[{"id":"ref-for-concept-element-categories\u2462"}],"title":"2.4. \nThe rtc element"},{"refs":[{"id":"ref-for-concept-element-categories\u2463"}],"title":"2.5. \nThe rp element"}],"url":"https://html.spec.whatwg.org/multipage/dom.html#concept-element-categories"},
-"e5a7e26c": {"dfnID":"e5a7e26c","dfnText":"phrasing content","external":true,"refSections":[{"refs":[{"id":"ref-for-phrasing-content-2"},{"id":"ref-for-phrasing-content-2\u2460"},{"id":"ref-for-phrasing-content-2\u2461"}],"title":"2.1. \nThe ruby element"},{"refs":[{"id":"ref-for-phrasing-content-2\u2462"}],"title":"2.2. \nThe rb element"},{"refs":[{"id":"ref-for-phrasing-content-2\u2463"}],"title":"2.3. \nThe rt element"},{"refs":[{"id":"ref-for-phrasing-content-2\u2464"}],"title":"2.4. \nThe rtc element"},{"refs":[{"id":"ref-for-phrasing-content-2\u2465"},{"id":"ref-for-phrasing-content-2\u2466"},{"id":"ref-for-phrasing-content-2\u2467"},{"id":"ref-for-phrasing-content-2\u2468"},{"id":"ref-for-phrasing-content-2\u2460\u24ea"},{"id":"ref-for-phrasing-content-2\u2460\u2460"}],"title":"\nAppendix A:\nEditorial Tweaks to HTML"}],"url":"https://html.spec.whatwg.org/multipage/dom.html#phrasing-content-2"},
+"dfc4f7e7": {"dfnID":"dfc4f7e7","dfnText":"categories","external":true,"refSections":[{"refs":[{"id":"ref-for-concept-element-categories"}],"title":"2.1. \nThe ruby element"},{"refs":[{"id":"ref-for-concept-element-categories①"}],"title":"2.2. \nThe rb element"},{"refs":[{"id":"ref-for-concept-element-categories②"}],"title":"2.3. \nThe rt element"},{"refs":[{"id":"ref-for-concept-element-categories③"}],"title":"2.4. \nThe rtc element"},{"refs":[{"id":"ref-for-concept-element-categories④"}],"title":"2.5. \nThe rp element"}],"url":"https://html.spec.whatwg.org/multipage/dom.html#concept-element-categories"},
+"e5a7e26c": {"dfnID":"e5a7e26c","dfnText":"phrasing content","external":true,"refSections":[{"refs":[{"id":"ref-for-phrasing-content-2"},{"id":"ref-for-phrasing-content-2①"},{"id":"ref-for-phrasing-content-2②"}],"title":"2.1. \nThe ruby element"},{"refs":[{"id":"ref-for-phrasing-content-2③"}],"title":"2.2. \nThe rb element"},{"refs":[{"id":"ref-for-phrasing-content-2④"}],"title":"2.3. \nThe rt element"},{"refs":[{"id":"ref-for-phrasing-content-2⑤"}],"title":"2.4. \nThe rtc element"},{"refs":[{"id":"ref-for-phrasing-content-2⑥"},{"id":"ref-for-phrasing-content-2⑦"},{"id":"ref-for-phrasing-content-2⑧"},{"id":"ref-for-phrasing-content-2⑨"},{"id":"ref-for-phrasing-content-2①⓪"},{"id":"ref-for-phrasing-content-2①①"}],"title":"\nAppendix A:\nEditorial Tweaks to HTML"}],"url":"https://html.spec.whatwg.org/multipage/dom.html#phrasing-content-2"},
 "e7f0dd6c": {"dfnID":"e7f0dd6c","dfnText":"display","external":true,"refSections":[{"refs":[{"id":"ref-for-propdef-display"}],"title":"\nAppendix A:\nEditorial Tweaks to HTML"}],"url":"https://drafts.csswg.org/css-display-4/#propdef-display"},
-"elementdef-rb": {"dfnID":"elementdef-rb","dfnText":"rb","external":false,"refSections":[{"refs":[{"id":"ref-for-elementdef-rb"},{"id":"ref-for-elementdef-rb\u2460"},{"id":"ref-for-elementdef-rb\u2461"}],"title":"2.1. The ruby element"},{"refs":[{"id":"ref-for-elementdef-rb\u2462"},{"id":"ref-for-elementdef-rb\u2463"},{"id":"ref-for-elementdef-rb\u2464"}],"title":"2.1.1. Ruby Segmentation and Pairing"},{"refs":[{"id":"ref-for-elementdef-rb\u2465"}],"title":"2.1.2. Markup Patterns for Multi-Character Ruby"},{"refs":[{"id":"ref-for-elementdef-rb\u2466"},{"id":"ref-for-elementdef-rb\u2467"},{"id":"ref-for-elementdef-rb\u2468"},{"id":"ref-for-elementdef-rb\u2460\u24ea"}],"title":"2.2. The rb element"},{"refs":[{"id":"ref-for-elementdef-rb\u2460\u2460"},{"id":"ref-for-elementdef-rb\u2460\u2461"},{"id":"ref-for-elementdef-rb\u2460\u2462"},{"id":"ref-for-elementdef-rb\u2460\u2463"},{"id":"ref-for-elementdef-rb\u2460\u2464"},{"id":"ref-for-elementdef-rb\u2460\u2465"},{"id":"ref-for-elementdef-rb\u2460\u2466"}],"title":"3. Optional Tags"},{"refs":[{"id":"ref-for-elementdef-rb\u2460\u2467"}],"title":"5. Conforming Features"},{"refs":[{"id":"ref-for-elementdef-rb\u2460\u2468"},{"id":"ref-for-elementdef-rb\u2461\u24ea"},{"id":"ref-for-elementdef-rb\u2461\u2460"},{"id":"ref-for-elementdef-rb\u2461\u2461"},{"id":"ref-for-elementdef-rb\u2461\u2462"}],"title":"Appendix A: Editorial Tweaks to HTML"},{"refs":[{"id":"ref-for-elementdef-rb\u2461\u2463"},{"id":"ref-for-elementdef-rb\u2461\u2464"},{"id":"ref-for-elementdef-rb\u2461\u2465"}],"title":"Appendix B: Comparison With The HTML Standard"}],"url":"#elementdef-rb"},
-"elementdef-rp": {"dfnID":"elementdef-rp","dfnText":"rp","external":false,"refSections":[{"refs":[{"id":"ref-for-elementdef-rp"},{"id":"ref-for-elementdef-rp\u2460"},{"id":"ref-for-elementdef-rp\u2461"}],"title":"2.1. The ruby element"},{"refs":[{"id":"ref-for-elementdef-rp\u2462"},{"id":"ref-for-elementdef-rp\u2463"}],"title":"2.1.1. Ruby Segmentation and Pairing"},{"refs":[{"id":"ref-for-elementdef-rp\u2464"}],"title":"2.4. The rtc element"},{"refs":[{"id":"ref-for-elementdef-rp\u2465"},{"id":"ref-for-elementdef-rp\u2466"},{"id":"ref-for-elementdef-rp\u2467"}],"title":"2.5. The rp element"},{"refs":[{"id":"ref-for-elementdef-rp\u2468"},{"id":"ref-for-elementdef-rp\u2460\u24ea"},{"id":"ref-for-elementdef-rp\u2460\u2460"},{"id":"ref-for-elementdef-rp\u2460\u2461"},{"id":"ref-for-elementdef-rp\u2460\u2462"},{"id":"ref-for-elementdef-rp\u2460\u2463"}],"title":"3. Optional Tags"},{"refs":[{"id":"ref-for-elementdef-rp\u2460\u2464"}],"title":"6.1. Text search"},{"refs":[{"id":"ref-for-elementdef-rp\u2460\u2465"},{"id":"ref-for-elementdef-rp\u2460\u2466"}],"title":"6.2. Copy & Pasting"},{"refs":[{"id":"ref-for-elementdef-rp\u2460\u2467"},{"id":"ref-for-elementdef-rp\u2460\u2468"},{"id":"ref-for-elementdef-rp\u2461\u24ea"},{"id":"ref-for-elementdef-rp\u2461\u2460"},{"id":"ref-for-elementdef-rp\u2461\u2461"},{"id":"ref-for-elementdef-rp\u2461\u2462"},{"id":"ref-for-elementdef-rp\u2461\u2463"}],"title":"Appendix A: Editorial Tweaks to HTML"}],"url":"#elementdef-rp"},
-"elementdef-rt": {"dfnID":"elementdef-rt","dfnText":"rt","external":false,"refSections":[{"refs":[{"id":"ref-for-elementdef-rt"},{"id":"ref-for-elementdef-rt\u2460"},{"id":"ref-for-elementdef-rt\u2461"},{"id":"ref-for-elementdef-rt\u2462"}],"title":"2.1. The ruby element"},{"refs":[{"id":"ref-for-elementdef-rt\u2463"},{"id":"ref-for-elementdef-rt\u2464"},{"id":"ref-for-elementdef-rt\u2465"},{"id":"ref-for-elementdef-rt\u2466"},{"id":"ref-for-elementdef-rt\u2467"},{"id":"ref-for-elementdef-rt\u2468"}],"title":"2.1.1. Ruby Segmentation and Pairing"},{"refs":[{"id":"ref-for-elementdef-rt\u2460\u24ea"}],"title":"2.1.2. Markup Patterns for Multi-Character Ruby"},{"refs":[{"id":"ref-for-elementdef-rt\u2460\u2460"},{"id":"ref-for-elementdef-rt\u2460\u2461"}],"title":"2.3. The rt element"},{"refs":[{"id":"ref-for-elementdef-rt\u2460\u2462"},{"id":"ref-for-elementdef-rt\u2460\u2463"},{"id":"ref-for-elementdef-rt\u2460\u2464"}],"title":"2.4. The rtc element"},{"refs":[{"id":"ref-for-elementdef-rt\u2460\u2465"},{"id":"ref-for-elementdef-rt\u2460\u2466"},{"id":"ref-for-elementdef-rt\u2460\u2467"},{"id":"ref-for-elementdef-rt\u2460\u2468"},{"id":"ref-for-elementdef-rt\u2461\u24ea"},{"id":"ref-for-elementdef-rt\u2461\u2460"}],"title":"3. Optional Tags"},{"refs":[{"id":"ref-for-elementdef-rt\u2461\u2461"}],"title":"6.2. Copy & Pasting"},{"refs":[{"id":"ref-for-elementdef-rt\u2461\u2462"},{"id":"ref-for-elementdef-rt\u2461\u2463"},{"id":"ref-for-elementdef-rt\u2461\u2464"},{"id":"ref-for-elementdef-rt\u2461\u2465"},{"id":"ref-for-elementdef-rt\u2461\u2466"},{"id":"ref-for-elementdef-rt\u2461\u2467"},{"id":"ref-for-elementdef-rt\u2461\u2468"},{"id":"ref-for-elementdef-rt\u2462\u24ea"}],"title":"Appendix A: Editorial Tweaks to HTML"},{"refs":[{"id":"ref-for-elementdef-rt\u2462\u2460"},{"id":"ref-for-elementdef-rt\u2462\u2461"},{"id":"ref-for-elementdef-rt\u2462\u2462"}],"title":"Appendix B: Comparison With The HTML Standard"}],"url":"#elementdef-rt"},
-"elementdef-rtc": {"dfnID":"elementdef-rtc","dfnText":"rtc","external":false,"refSections":[{"refs":[{"id":"ref-for-elementdef-rtc"},{"id":"ref-for-elementdef-rtc\u2460"},{"id":"ref-for-elementdef-rtc\u2461"},{"id":"ref-for-elementdef-rtc\u2462"},{"id":"ref-for-elementdef-rtc\u2463"}],"title":"2.1. The ruby element"},{"refs":[{"id":"ref-for-elementdef-rtc\u2464"},{"id":"ref-for-elementdef-rtc\u2465"},{"id":"ref-for-elementdef-rtc\u2466"}],"title":"2.1.1. Ruby Segmentation and Pairing"},{"refs":[{"id":"ref-for-elementdef-rtc\u2467"},{"id":"ref-for-elementdef-rtc\u2468"},{"id":"ref-for-elementdef-rtc\u2460\u24ea"}],"title":"2.3. The rt element"},{"refs":[{"id":"ref-for-elementdef-rtc\u2460\u2460"},{"id":"ref-for-elementdef-rtc\u2460\u2461"},{"id":"ref-for-elementdef-rtc\u2460\u2462"},{"id":"ref-for-elementdef-rtc\u2460\u2463"},{"id":"ref-for-elementdef-rtc\u2460\u2464"}],"title":"2.4. The rtc element"},{"refs":[{"id":"ref-for-elementdef-rtc\u2460\u2465"},{"id":"ref-for-elementdef-rtc\u2460\u2466"}],"title":"2.5. The rp element"},{"refs":[{"id":"ref-for-elementdef-rtc\u2460\u2467"},{"id":"ref-for-elementdef-rtc\u2460\u2468"},{"id":"ref-for-elementdef-rtc\u2461\u24ea"},{"id":"ref-for-elementdef-rtc\u2461\u2460"},{"id":"ref-for-elementdef-rtc\u2461\u2461"},{"id":"ref-for-elementdef-rtc\u2461\u2462"},{"id":"ref-for-elementdef-rtc\u2461\u2463"}],"title":"3. Optional Tags"},{"refs":[{"id":"ref-for-elementdef-rtc\u2461\u2464"}],"title":"5. Conforming Features"},{"refs":[{"id":"ref-for-elementdef-rtc\u2461\u2465"},{"id":"ref-for-elementdef-rtc\u2461\u2466"},{"id":"ref-for-elementdef-rtc\u2461\u2467"},{"id":"ref-for-elementdef-rtc\u2461\u2468"},{"id":"ref-for-elementdef-rtc\u2462\u24ea"},{"id":"ref-for-elementdef-rtc\u2462\u2460"},{"id":"ref-for-elementdef-rtc\u2462\u2461"}],"title":"Appendix A: Editorial Tweaks to HTML"},{"refs":[{"id":"ref-for-elementdef-rtc\u2462\u2462"},{"id":"ref-for-elementdef-rtc\u2462\u2463"},{"id":"ref-for-elementdef-rtc\u2462\u2464"},{"id":"ref-for-elementdef-rtc\u2462\u2465"}],"title":"Appendix B: Comparison With The HTML Standard"}],"url":"#elementdef-rtc"},
-"elementdef-ruby": {"dfnID":"elementdef-ruby","dfnText":"ruby","external":false,"refSections":[{"refs":[{"id":"ref-for-elementdef-ruby"},{"id":"ref-for-elementdef-ruby\u2460"},{"id":"ref-for-elementdef-ruby\u2461"},{"id":"ref-for-elementdef-ruby\u2462"},{"id":"ref-for-elementdef-ruby\u2463"}],"title":"2.1. The ruby element"},{"refs":[{"id":"ref-for-elementdef-ruby\u2464"},{"id":"ref-for-elementdef-ruby\u2465"}],"title":"2.1.1. Ruby Segmentation and Pairing"},{"refs":[{"id":"ref-for-elementdef-ruby\u2466"},{"id":"ref-for-elementdef-ruby\u2467"},{"id":"ref-for-elementdef-ruby\u2468"}],"title":"2.2. The rb element"},{"refs":[{"id":"ref-for-elementdef-ruby\u2460\u24ea"},{"id":"ref-for-elementdef-ruby\u2460\u2460"},{"id":"ref-for-elementdef-ruby\u2460\u2461"},{"id":"ref-for-elementdef-ruby\u2460\u2462"}],"title":"2.3. The rt element"},{"refs":[{"id":"ref-for-elementdef-ruby\u2460\u2463"},{"id":"ref-for-elementdef-ruby\u2460\u2464"},{"id":"ref-for-elementdef-ruby\u2460\u2465"}],"title":"2.4. The rtc element"},{"refs":[{"id":"ref-for-elementdef-ruby\u2460\u2466"}],"title":"2.5. The rp element"},{"refs":[{"id":"ref-for-elementdef-ruby\u2460\u2467"},{"id":"ref-for-elementdef-ruby\u2460\u2468"},{"id":"ref-for-elementdef-ruby\u2461\u24ea"},{"id":"ref-for-elementdef-ruby\u2461\u2460"},{"id":"ref-for-elementdef-ruby\u2461\u2461"},{"id":"ref-for-elementdef-ruby\u2461\u2462"},{"id":"ref-for-elementdef-ruby\u2461\u2463"},{"id":"ref-for-elementdef-ruby\u2461\u2464"},{"id":"ref-for-elementdef-ruby\u2461\u2465"},{"id":"ref-for-elementdef-ruby\u2461\u2466"}],"title":"Appendix A: Editorial Tweaks to HTML"}],"url":"#elementdef-ruby"},
+"elementdef-rb": {"dfnID":"elementdef-rb","dfnText":"rb","external":false,"refSections":[{"refs":[{"id":"ref-for-elementdef-rb"},{"id":"ref-for-elementdef-rb①"},{"id":"ref-for-elementdef-rb②"}],"title":"2.1. The ruby element"},{"refs":[{"id":"ref-for-elementdef-rb③"},{"id":"ref-for-elementdef-rb④"},{"id":"ref-for-elementdef-rb⑤"}],"title":"2.1.1. Ruby Segmentation and Pairing"},{"refs":[{"id":"ref-for-elementdef-rb⑥"}],"title":"2.1.2. Markup Patterns for Multi-Character Ruby"},{"refs":[{"id":"ref-for-elementdef-rb⑦"},{"id":"ref-for-elementdef-rb⑧"},{"id":"ref-for-elementdef-rb⑨"},{"id":"ref-for-elementdef-rb①⓪"}],"title":"2.2. The rb element"},{"refs":[{"id":"ref-for-elementdef-rb①①"},{"id":"ref-for-elementdef-rb①②"},{"id":"ref-for-elementdef-rb①③"},{"id":"ref-for-elementdef-rb①④"},{"id":"ref-for-elementdef-rb①⑤"},{"id":"ref-for-elementdef-rb①⑥"},{"id":"ref-for-elementdef-rb①⑦"}],"title":"3. Optional Tags"},{"refs":[{"id":"ref-for-elementdef-rb①⑧"}],"title":"5. Conforming Features"},{"refs":[{"id":"ref-for-elementdef-rb①⑨"},{"id":"ref-for-elementdef-rb②⓪"},{"id":"ref-for-elementdef-rb②①"},{"id":"ref-for-elementdef-rb②②"},{"id":"ref-for-elementdef-rb②③"}],"title":"Appendix A: Editorial Tweaks to HTML"},{"refs":[{"id":"ref-for-elementdef-rb②④"},{"id":"ref-for-elementdef-rb②⑤"},{"id":"ref-for-elementdef-rb②⑥"}],"title":"Appendix B: Comparison With The HTML Standard"}],"url":"#elementdef-rb"},
+"elementdef-rp": {"dfnID":"elementdef-rp","dfnText":"rp","external":false,"refSections":[{"refs":[{"id":"ref-for-elementdef-rp"},{"id":"ref-for-elementdef-rp①"},{"id":"ref-for-elementdef-rp②"}],"title":"2.1. The ruby element"},{"refs":[{"id":"ref-for-elementdef-rp③"},{"id":"ref-for-elementdef-rp④"}],"title":"2.1.1. Ruby Segmentation and Pairing"},{"refs":[{"id":"ref-for-elementdef-rp⑤"}],"title":"2.4. The rtc element"},{"refs":[{"id":"ref-for-elementdef-rp⑥"},{"id":"ref-for-elementdef-rp⑦"},{"id":"ref-for-elementdef-rp⑧"}],"title":"2.5. The rp element"},{"refs":[{"id":"ref-for-elementdef-rp⑨"},{"id":"ref-for-elementdef-rp①⓪"},{"id":"ref-for-elementdef-rp①①"},{"id":"ref-for-elementdef-rp①②"},{"id":"ref-for-elementdef-rp①③"},{"id":"ref-for-elementdef-rp①④"}],"title":"3. Optional Tags"},{"refs":[{"id":"ref-for-elementdef-rp①⑤"}],"title":"6.1. Text search"},{"refs":[{"id":"ref-for-elementdef-rp①⑥"},{"id":"ref-for-elementdef-rp①⑦"}],"title":"6.2. Copy & Pasting"},{"refs":[{"id":"ref-for-elementdef-rp①⑧"},{"id":"ref-for-elementdef-rp①⑨"},{"id":"ref-for-elementdef-rp②⓪"},{"id":"ref-for-elementdef-rp②①"},{"id":"ref-for-elementdef-rp②②"},{"id":"ref-for-elementdef-rp②③"},{"id":"ref-for-elementdef-rp②④"}],"title":"Appendix A: Editorial Tweaks to HTML"}],"url":"#elementdef-rp"},
+"elementdef-rt": {"dfnID":"elementdef-rt","dfnText":"rt","external":false,"refSections":[{"refs":[{"id":"ref-for-elementdef-rt"},{"id":"ref-for-elementdef-rt①"},{"id":"ref-for-elementdef-rt②"},{"id":"ref-for-elementdef-rt③"}],"title":"2.1. The ruby element"},{"refs":[{"id":"ref-for-elementdef-rt④"},{"id":"ref-for-elementdef-rt⑤"},{"id":"ref-for-elementdef-rt⑥"},{"id":"ref-for-elementdef-rt⑦"},{"id":"ref-for-elementdef-rt⑧"},{"id":"ref-for-elementdef-rt⑨"}],"title":"2.1.1. Ruby Segmentation and Pairing"},{"refs":[{"id":"ref-for-elementdef-rt①⓪"}],"title":"2.1.2. Markup Patterns for Multi-Character Ruby"},{"refs":[{"id":"ref-for-elementdef-rt①①"},{"id":"ref-for-elementdef-rt①②"}],"title":"2.3. The rt element"},{"refs":[{"id":"ref-for-elementdef-rt①③"},{"id":"ref-for-elementdef-rt①④"},{"id":"ref-for-elementdef-rt①⑤"}],"title":"2.4. The rtc element"},{"refs":[{"id":"ref-for-elementdef-rt①⑥"},{"id":"ref-for-elementdef-rt①⑦"},{"id":"ref-for-elementdef-rt①⑧"},{"id":"ref-for-elementdef-rt①⑨"},{"id":"ref-for-elementdef-rt②⓪"},{"id":"ref-for-elementdef-rt②①"}],"title":"3. Optional Tags"},{"refs":[{"id":"ref-for-elementdef-rt②②"}],"title":"6.2. Copy & Pasting"},{"refs":[{"id":"ref-for-elementdef-rt②③"},{"id":"ref-for-elementdef-rt②④"},{"id":"ref-for-elementdef-rt②⑤"},{"id":"ref-for-elementdef-rt②⑥"},{"id":"ref-for-elementdef-rt②⑦"},{"id":"ref-for-elementdef-rt②⑧"},{"id":"ref-for-elementdef-rt②⑨"},{"id":"ref-for-elementdef-rt③⓪"}],"title":"Appendix A: Editorial Tweaks to HTML"},{"refs":[{"id":"ref-for-elementdef-rt③①"},{"id":"ref-for-elementdef-rt③②"},{"id":"ref-for-elementdef-rt③③"}],"title":"Appendix B: Comparison With The HTML Standard"}],"url":"#elementdef-rt"},
+"elementdef-rtc": {"dfnID":"elementdef-rtc","dfnText":"rtc","external":false,"refSections":[{"refs":[{"id":"ref-for-elementdef-rtc"},{"id":"ref-for-elementdef-rtc①"},{"id":"ref-for-elementdef-rtc②"},{"id":"ref-for-elementdef-rtc③"},{"id":"ref-for-elementdef-rtc④"}],"title":"2.1. The ruby element"},{"refs":[{"id":"ref-for-elementdef-rtc⑤"},{"id":"ref-for-elementdef-rtc⑥"},{"id":"ref-for-elementdef-rtc⑦"}],"title":"2.1.1. Ruby Segmentation and Pairing"},{"refs":[{"id":"ref-for-elementdef-rtc⑧"},{"id":"ref-for-elementdef-rtc⑨"},{"id":"ref-for-elementdef-rtc①⓪"}],"title":"2.3. The rt element"},{"refs":[{"id":"ref-for-elementdef-rtc①①"},{"id":"ref-for-elementdef-rtc①②"},{"id":"ref-for-elementdef-rtc①③"},{"id":"ref-for-elementdef-rtc①④"},{"id":"ref-for-elementdef-rtc①⑤"}],"title":"2.4. The rtc element"},{"refs":[{"id":"ref-for-elementdef-rtc①⑥"},{"id":"ref-for-elementdef-rtc①⑦"}],"title":"2.5. The rp element"},{"refs":[{"id":"ref-for-elementdef-rtc①⑧"},{"id":"ref-for-elementdef-rtc①⑨"},{"id":"ref-for-elementdef-rtc②⓪"},{"id":"ref-for-elementdef-rtc②①"},{"id":"ref-for-elementdef-rtc②②"},{"id":"ref-for-elementdef-rtc②③"},{"id":"ref-for-elementdef-rtc②④"}],"title":"3. Optional Tags"},{"refs":[{"id":"ref-for-elementdef-rtc②⑤"}],"title":"5. Conforming Features"},{"refs":[{"id":"ref-for-elementdef-rtc②⑥"},{"id":"ref-for-elementdef-rtc②⑦"},{"id":"ref-for-elementdef-rtc②⑧"},{"id":"ref-for-elementdef-rtc②⑨"},{"id":"ref-for-elementdef-rtc③⓪"},{"id":"ref-for-elementdef-rtc③①"},{"id":"ref-for-elementdef-rtc③②"}],"title":"Appendix A: Editorial Tweaks to HTML"},{"refs":[{"id":"ref-for-elementdef-rtc③③"},{"id":"ref-for-elementdef-rtc③④"},{"id":"ref-for-elementdef-rtc③⑤"},{"id":"ref-for-elementdef-rtc③⑥"}],"title":"Appendix B: Comparison With The HTML Standard"}],"url":"#elementdef-rtc"},
+"elementdef-ruby": {"dfnID":"elementdef-ruby","dfnText":"ruby","external":false,"refSections":[{"refs":[{"id":"ref-for-elementdef-ruby"},{"id":"ref-for-elementdef-ruby①"},{"id":"ref-for-elementdef-ruby②"},{"id":"ref-for-elementdef-ruby③"},{"id":"ref-for-elementdef-ruby④"}],"title":"2.1. The ruby element"},{"refs":[{"id":"ref-for-elementdef-ruby⑤"},{"id":"ref-for-elementdef-ruby⑥"}],"title":"2.1.1. Ruby Segmentation and Pairing"},{"refs":[{"id":"ref-for-elementdef-ruby⑦"},{"id":"ref-for-elementdef-ruby⑧"},{"id":"ref-for-elementdef-ruby⑨"}],"title":"2.2. The rb element"},{"refs":[{"id":"ref-for-elementdef-ruby①⓪"},{"id":"ref-for-elementdef-ruby①①"},{"id":"ref-for-elementdef-ruby①②"},{"id":"ref-for-elementdef-ruby①③"}],"title":"2.3. The rt element"},{"refs":[{"id":"ref-for-elementdef-ruby①④"},{"id":"ref-for-elementdef-ruby①⑤"},{"id":"ref-for-elementdef-ruby①⑥"}],"title":"2.4. The rtc element"},{"refs":[{"id":"ref-for-elementdef-ruby①⑦"}],"title":"2.5. The rp element"},{"refs":[{"id":"ref-for-elementdef-ruby①⑧"},{"id":"ref-for-elementdef-ruby①⑨"},{"id":"ref-for-elementdef-ruby②⓪"},{"id":"ref-for-elementdef-ruby②①"},{"id":"ref-for-elementdef-ruby②②"},{"id":"ref-for-elementdef-ruby②③"},{"id":"ref-for-elementdef-ruby②④"},{"id":"ref-for-elementdef-ruby②⑤"},{"id":"ref-for-elementdef-ruby②⑥"},{"id":"ref-for-elementdef-ruby②⑦"}],"title":"Appendix A: Editorial Tweaks to HTML"}],"url":"#elementdef-ruby"},
 "fc736137": {"dfnID":"fc736137","dfnText":"textarea","external":true,"refSections":[{"refs":[{"id":"ref-for-the-textarea-element"}],"title":"6.2. \nCopy & Pasting"}],"url":"https://html.spec.whatwg.org/multipage/form-elements.html#the-textarea-element"},
 "ruby": {"dfnID":"ruby","dfnText":"Ruby","external":false,"refSections":[],"url":"#ruby"},
-"ruby-annotation-range": {"dfnID":"ruby-annotation-range","dfnText":"ruby annotation range","external":false,"refSections":[{"refs":[{"id":"ref-for-ruby-annotation-range"},{"id":"ref-for-ruby-annotation-range\u2460"}],"title":"2.1. The ruby element"},{"refs":[{"id":"ref-for-ruby-annotation-range\u2461"},{"id":"ref-for-ruby-annotation-range\u2462"},{"id":"ref-for-ruby-annotation-range\u2463"},{"id":"ref-for-ruby-annotation-range\u2464"},{"id":"ref-for-ruby-annotation-range\u2465"},{"id":"ref-for-ruby-annotation-range\u2466"}],"title":"2.1.1. Ruby Segmentation and Pairing"},{"refs":[{"id":"ref-for-ruby-annotation-range\u2467"},{"id":"ref-for-ruby-annotation-range\u2468"}],"title":"2.4. The rtc element"}],"url":"#ruby-annotation-range"},
-"ruby-annotation-units": {"dfnID":"ruby-annotation-units","dfnText":"ruby annotation units","external":false,"refSections":[{"refs":[{"id":"ref-for-ruby-annotation-units"},{"id":"ref-for-ruby-annotation-units\u2460"}],"title":"2.1. The ruby element"},{"refs":[{"id":"ref-for-ruby-annotation-units\u2461"},{"id":"ref-for-ruby-annotation-units\u2462"},{"id":"ref-for-ruby-annotation-units\u2463"},{"id":"ref-for-ruby-annotation-units\u2464"},{"id":"ref-for-ruby-annotation-units\u2465"},{"id":"ref-for-ruby-annotation-units\u2466"},{"id":"ref-for-ruby-annotation-units\u2467"},{"id":"ref-for-ruby-annotation-units\u2468"}],"title":"2.1.1. Ruby Segmentation and Pairing"},{"refs":[{"id":"ref-for-ruby-annotation-units\u2460\u24ea"}],"title":"2.3. The rt element"},{"refs":[{"id":"ref-for-ruby-annotation-units\u2460\u2460"}],"title":"2.4. The rtc element"},{"refs":[{"id":"ref-for-ruby-annotation-units\u2460\u2461"},{"id":"ref-for-ruby-annotation-units\u2460\u2462"}],"title":"2.5. The rp element"}],"url":"#ruby-annotation-units"},
-"ruby-base-range": {"dfnID":"ruby-base-range","dfnText":"ruby base range","external":false,"refSections":[{"refs":[{"id":"ref-for-ruby-base-range"},{"id":"ref-for-ruby-base-range\u2460"},{"id":"ref-for-ruby-base-range\u2461"}],"title":"2.1.1. Ruby Segmentation and Pairing"},{"refs":[{"id":"ref-for-ruby-base-range\u2462"}],"title":"2.4. The rtc element"}],"url":"#ruby-base-range"},
-"ruby-base-units": {"dfnID":"ruby-base-units","dfnText":"ruby base units","external":false,"refSections":[{"refs":[{"id":"ref-for-ruby-base-units"}],"title":"2.1. The ruby element"},{"refs":[{"id":"ref-for-ruby-base-units\u2460"},{"id":"ref-for-ruby-base-units\u2461"},{"id":"ref-for-ruby-base-units\u2462"},{"id":"ref-for-ruby-base-units\u2463"},{"id":"ref-for-ruby-base-units\u2464"},{"id":"ref-for-ruby-base-units\u2465"}],"title":"2.1.1. Ruby Segmentation and Pairing"},{"refs":[{"id":"ref-for-ruby-base-units\u2466"},{"id":"ref-for-ruby-base-units\u2467"}],"title":"2.1.2. Markup Patterns for Multi-Character Ruby"},{"refs":[{"id":"ref-for-ruby-base-units\u2468"}],"title":"2.2. The rb element"},{"refs":[{"id":"ref-for-ruby-base-units\u2460\u24ea"}],"title":"2.3. The rt element"},{"refs":[{"id":"ref-for-ruby-base-units\u2460\u2460"}],"title":"2.4. The rtc element"}],"url":"#ruby-base-units"},
-"ruby-segment": {"dfnID":"ruby-segment","dfnText":"ruby segment","external":false,"refSections":[{"refs":[{"id":"ref-for-ruby-segment"}],"title":"2.1. The ruby element"},{"refs":[{"id":"ref-for-ruby-segment\u2460"},{"id":"ref-for-ruby-segment\u2461"}],"title":"2.1.1. Ruby Segmentation and Pairing"}],"url":"#ruby-segment"},
-"tabular-markup": {"dfnID":"tabular-markup","dfnText":"tabular markup","external":false,"refSections":[{"refs":[{"id":"ref-for-tabular-markup"},{"id":"ref-for-tabular-markup\u2460"},{"id":"ref-for-tabular-markup\u2461"}],"title":"Appendix B: Comparison With The HTML Standard"}],"url":"#tabular-markup"},
+"ruby-annotation-range": {"dfnID":"ruby-annotation-range","dfnText":"ruby annotation range","external":false,"refSections":[{"refs":[{"id":"ref-for-ruby-annotation-range"},{"id":"ref-for-ruby-annotation-range①"}],"title":"2.1. The ruby element"},{"refs":[{"id":"ref-for-ruby-annotation-range②"},{"id":"ref-for-ruby-annotation-range③"},{"id":"ref-for-ruby-annotation-range④"},{"id":"ref-for-ruby-annotation-range⑤"},{"id":"ref-for-ruby-annotation-range⑥"},{"id":"ref-for-ruby-annotation-range⑦"}],"title":"2.1.1. Ruby Segmentation and Pairing"},{"refs":[{"id":"ref-for-ruby-annotation-range⑧"},{"id":"ref-for-ruby-annotation-range⑨"}],"title":"2.4. The rtc element"}],"url":"#ruby-annotation-range"},
+"ruby-annotation-units": {"dfnID":"ruby-annotation-units","dfnText":"ruby annotation units","external":false,"refSections":[{"refs":[{"id":"ref-for-ruby-annotation-units"},{"id":"ref-for-ruby-annotation-units①"}],"title":"2.1. The ruby element"},{"refs":[{"id":"ref-for-ruby-annotation-units②"},{"id":"ref-for-ruby-annotation-units③"},{"id":"ref-for-ruby-annotation-units④"},{"id":"ref-for-ruby-annotation-units⑤"},{"id":"ref-for-ruby-annotation-units⑥"},{"id":"ref-for-ruby-annotation-units⑦"},{"id":"ref-for-ruby-annotation-units⑧"},{"id":"ref-for-ruby-annotation-units⑨"}],"title":"2.1.1. Ruby Segmentation and Pairing"},{"refs":[{"id":"ref-for-ruby-annotation-units①⓪"}],"title":"2.3. The rt element"},{"refs":[{"id":"ref-for-ruby-annotation-units①①"}],"title":"2.4. The rtc element"},{"refs":[{"id":"ref-for-ruby-annotation-units①②"},{"id":"ref-for-ruby-annotation-units①③"}],"title":"2.5. The rp element"}],"url":"#ruby-annotation-units"},
+"ruby-base-range": {"dfnID":"ruby-base-range","dfnText":"ruby base range","external":false,"refSections":[{"refs":[{"id":"ref-for-ruby-base-range"},{"id":"ref-for-ruby-base-range①"},{"id":"ref-for-ruby-base-range②"}],"title":"2.1.1. Ruby Segmentation and Pairing"},{"refs":[{"id":"ref-for-ruby-base-range③"}],"title":"2.4. The rtc element"}],"url":"#ruby-base-range"},
+"ruby-base-units": {"dfnID":"ruby-base-units","dfnText":"ruby base units","external":false,"refSections":[{"refs":[{"id":"ref-for-ruby-base-units"}],"title":"2.1. The ruby element"},{"refs":[{"id":"ref-for-ruby-base-units①"},{"id":"ref-for-ruby-base-units②"},{"id":"ref-for-ruby-base-units③"},{"id":"ref-for-ruby-base-units④"},{"id":"ref-for-ruby-base-units⑤"},{"id":"ref-for-ruby-base-units⑥"}],"title":"2.1.1. Ruby Segmentation and Pairing"},{"refs":[{"id":"ref-for-ruby-base-units⑦"},{"id":"ref-for-ruby-base-units⑧"}],"title":"2.1.2. Markup Patterns for Multi-Character Ruby"},{"refs":[{"id":"ref-for-ruby-base-units⑨"}],"title":"2.2. The rb element"},{"refs":[{"id":"ref-for-ruby-base-units①⓪"}],"title":"2.3. The rt element"},{"refs":[{"id":"ref-for-ruby-base-units①①"}],"title":"2.4. The rtc element"}],"url":"#ruby-base-units"},
+"ruby-segment": {"dfnID":"ruby-segment","dfnText":"ruby segment","external":false,"refSections":[{"refs":[{"id":"ref-for-ruby-segment"}],"title":"2.1. The ruby element"},{"refs":[{"id":"ref-for-ruby-segment①"},{"id":"ref-for-ruby-segment②"}],"title":"2.1.1. Ruby Segmentation and Pairing"}],"url":"#ruby-segment"},
+"tabular-markup": {"dfnID":"tabular-markup","dfnText":"tabular markup","external":false,"refSections":[{"refs":[{"id":"ref-for-tabular-markup"},{"id":"ref-for-tabular-markup①"},{"id":"ref-for-tabular-markup②"}],"title":"Appendix B: Comparison With The HTML Standard"}],"url":"#tabular-markup"},
 };
 
 document.addEventListener("DOMContentLoaded", ()=>{
@@ -3124,6 +3057,579 @@ function genLinkingSyntaxes(dfn) {
 }
 }
 </script>
+<script>/* Boilerplate: script-microlighter */
+"use strict";
+{
+let highlightGrammars = {
+"css": {"patterns":[{"include":"#comments"},{"include":"#strings"},{"include":"#keyframes"},{"include":"#at-rule-block"},{"include":"#at-rule-statement"},{"include":"#rule-set"}],"repository":{"at-rule-block":{"begin":"(@(?:container|counter-style|document|font-face|font-feature-values|font-palette-values|layer|media|page|position-try|scope|starting-style|supports|view-transition)\\b)[^{;]*\\{","beginCaptures":{"1":{"name":"keyword.control.at-rule"}},"end":"\\}","patterns":[{"include":"$self"}]},"at-rule-statement":{"begin":"(@(?:charset|custom-media|import|namespace|property)\\b)","beginCaptures":{"1":{"name":"keyword.control.at-rule"}},"end":";","patterns":[{"include":"#comments"},{"include":"#strings"},{"include":"#values"}]},"comments":{"begin":"/\\*","end":"\\*/","name":"comment.block"},"declarations":{"captures":{"1":{"name":"support.type.property-name"}},"match":"(--[a-zA-Z0-9_-]+|[a-zA-Z-][\\w-]*)(\\s*:)"},"keyframes":{"begin":"(@(?:-\\w+-)?keyframes)\\s+([a-zA-Z_-][\\w-]*)\\s*\\{","beginCaptures":{"1":{"name":"keyword.control.at-rule"},"2":{"name":"entity.name.animation"}},"end":"\\}","patterns":[{"include":"$self"}]},"rule-set":{"begin":"([^\\s@{};<][^@{};<]*?)\\s*\\{","beginCaptures":{"1":{"name":"entity.name.selector"}},"end":"\\}","patterns":[{"include":"#comments"},{"include":"#strings"},{"include":"#keyframes"},{"include":"#at-rule-block"},{"include":"#at-rule-statement"},{"include":"#rule-set"},{"include":"#declarations"},{"include":"#values"}]},"strings":{"match":"(['\"])(?:\\\\.|(?!\\1)[^\\\\\\r\\n])*\\1","name":"string.quoted"},"values":{"patterns":[{"match":"!important\\b","name":"keyword.other.important"},{"captures":{"1":{"name":"entity.name.function"},"2":{"name":"variable.other.custom-property"}},"match":"\\b(var)\\(\\s*(--[a-zA-Z0-9_-]+)"},{"captures":{"1":{"name":"entity.name.function"}},"match":"\\b([a-zA-Z_-][\\w-]*)(?=\\()"},{"match":"#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{4}|[0-9a-fA-F]{3})\\b","name":"constant.other.color"},{"match":"(?<![\\w.-])-?(?:\\d*\\.\\d+|\\d+)(?:[eE][+-]?\\d+)?(?:%|[a-zA-Z]+)?\\b","name":"constant.numeric"},{"match":"\\b(?:auto|currentColor|inherit|initial|none|normal|revert|revert-layer|transparent|unset)\\b","name":"constant.language"},{"match":"(?:[+*/]|(?<=\\s)-(?!-))","name":"keyword.operator"}]}},"scopeName":"source.css"},
+"html": {"dependencies":["css","json","javascript"],"patterns":[{"include":"#comments"},{"include":"#doctype"},{"include":"#embedded-css"},{"include":"#embedded-json"},{"include":"#embedded-javascript"},{"include":"#raw-text"},{"include":"#tags"},{"include":"#entities"}],"repository":{"attributes":{"begin":"[ \\t]+([a-zA-Z_:][\\w:.-]*)\\s*=\\s*(['\"])","beginCaptures":{"1":{"name":"entity.other.attribute-name"},"2":{"name":"punctuation.definition.string.begin"}},"contentName":"string.quoted.attribute-value","end":"\\2","endCaptures":{"0":{"name":"punctuation.definition.string.end"}},"patterns":[{"include":"#entities"}]},"boolean-attributes":{"captures":{"1":{"name":"entity.other.attribute-name"}},"match":"[ \\t]+([a-zA-Z_:][\\w:.-]*)(?=[ \\t]*/?>|[ \\t]+[a-zA-Z_:])"},"comments":{"begin":"\u003c!--","end":"-->","name":"comment.block"},"doctype":{"match":"<![Dd][Oo][Cc][Tt][Yy][Pp][Ee]\\b[^>]*>","name":"keyword.control.doctype"},"embedded-css":{"begin":"<([Ss][Tt][Yy][Ll][Ee])\\b(?:\"[^\"]*\"|'[^']*'|[^'\">])*>","beginCaptures":{"1":{"name":"entity.name.tag"}},"contentName":"source.css.embedded.html","end":"</([Ss][Tt][Yy][Ll][Ee])[ \\t]*>","endCaptures":{"1":{"name":"entity.name.tag"}},"patterns":[{"include":"source.css"}]},"embedded-javascript":{"begin":"<([Ss][Cc][Rr][Ii][Pp][Tt])\\b(?:(?![^>]*\\b[Tt][Yy][Pp][Ee]\\s*=)|(?=[^>]*\\b[Tt][Yy][Pp][Ee]\\s*=\\s*(['\"])(?:module|(?:text|application)/(?:java|ecma)script)\\2))(?:\"[^\"]*\"|'[^']*'|[^'\">])*>","beginCaptures":{"1":{"name":"entity.name.tag"}},"contentName":"source.js.embedded.html","end":"</([Ss][Cc][Rr][Ii][Pp][Tt])[ \\t]*>","endCaptures":{"1":{"name":"entity.name.tag"}},"patterns":[{"include":"source.js"}]},"embedded-json":{"begin":"<([Ss][Cc][Rr][Ii][Pp][Tt])\\b(?=[^>]*\\b[Tt][Yy][Pp][Ee]\\s*=\\s*(['\"])(?:application/(?:ld\\+)?json|importmap|speculationrules)\\2)(?:\"[^\"]*\"|'[^']*'|[^'\">])*>","beginCaptures":{"1":{"name":"entity.name.tag"}},"contentName":"source.json.embedded.html","end":"</([Ss][Cc][Rr][Ii][Pp][Tt])[ \\t]*>","endCaptures":{"1":{"name":"entity.name.tag"}},"patterns":[{"include":"source.json"}]},"entities":{"match":"&(?:#\\d+|#x[0-9a-fA-F]+|[a-zA-Z][\\w]+);","name":"constant.character.entity"},"inline-css":{"begin":"[ \\t]+(style)\\s*=\\s*(['\"])","beginCaptures":{"1":{"name":"entity.other.attribute-name"},"2":{"name":"punctuation.definition.string.begin"}},"contentName":"source.css.embedded.inline","end":"\\2","endCaptures":{"0":{"name":"punctuation.definition.string.end"}},"patterns":[{"include":"source.css#comments"},{"include":"source.css#strings"},{"include":"source.css#declarations"},{"include":"source.css#values"}]},"inline-javascript":{"begin":"[ \\t]+(on[a-zA-Z][\\w-]*)\\s*=\\s*(['\"])","beginCaptures":{"1":{"name":"entity.other.attribute-name"},"2":{"name":"punctuation.definition.string.begin"}},"contentName":"source.js.embedded.inline","end":"\\2","endCaptures":{"0":{"name":"punctuation.definition.string.end"}},"patterns":[{"include":"source.js"}]},"raw-text":{"begin":"<([Tt][Ee][Xx][Tt][Aa][Rr][Ee][Aa]|[Tt][Ii][Tt][Ll][Ee])\\b(?:\"[^\"]*\"|'[^']*'|[^'\">])*>","beginCaptures":{"1":{"name":"entity.name.tag"}},"contentName":"string.unquoted.raw-text","end":"</([Tt][Ee][Xx][Tt][Aa][Rr][Ee][Aa]|[Tt][Ii][Tt][Ll][Ee])[ \\t]*>","endCaptures":{"1":{"name":"entity.name.tag"}}},"tags":{"begin":"<(/?)([a-zA-Z][\\w.-]*)","beginCaptures":{"2":{"name":"entity.name.tag"}},"end":">","patterns":[{"include":"#inline-css"},{"include":"#inline-javascript"},{"include":"#attributes"},{"include":"#unquoted-attributes"},{"include":"#boolean-attributes"}]},"unquoted-attributes":{"captures":{"1":{"name":"entity.other.attribute-name"},"2":{"name":"string.unquoted.attribute-value"}},"match":"[ \\t]+([a-zA-Z_:][\\w:.-]*)\\s*=\\s*([^\\s\"'`=<>]+)"}},"scopeName":"text.html.basic"},
+"javascript": {"patterns":[{"include":"#comments"},{"include":"#strings"},{"include":"#template"},{"include":"#regexp"},{"include":"#jsx-closing-tag"},{"include":"#jsx-tag"},{"include":"#class-declaration"},{"include":"#function-declaration"},{"include":"#variable-declaration"},{"include":"#keywords"},{"include":"#numbers"},{"include":"#constants"},{"include":"#decorators"},{"include":"#private-fields"},{"include":"#properties"},{"include":"#functions"},{"include":"#built-ins"},{"include":"#operators"}],"repository":{"balanced-braces":{"begin":"\\{","end":"\\}","patterns":[{"include":"#balanced-braces"},{"include":"$self"}]},"built-ins":{"match":"\\b(?:Array|BigInt|Boolean|console|customElements|Date|document|Error|JSON|Map|Math|Number|Object|Promise|Reflect|RegExp|Set|String|Symbol|WeakMap|WeakSet|window)\\b","name":"support.class"},"class-declaration":{"captures":{"1":{"name":"storage.type.class"},"2":{"name":"entity.name.type.class"}},"match":"\\b(class)\\s+([A-Za-z_$][\\w$]*)"},"comments":{"patterns":[{"match":"//.*$","name":"comment.line"},{"begin":"/\\*","end":"\\*/","name":"comment.block"}]},"constants":{"patterns":[{"match":"\\b(?:false|true)\\b","name":"constant.language.boolean"},{"match":"\\b(?:Infinity|NaN|null|undefined)\\b","name":"constant.language"}]},"decorators":{"match":"@[A-Za-z_$][\\w$]*","name":"entity.name.decorator"},"function-declaration":{"captures":{"1":{"name":"storage.modifier.async"},"2":{"name":"storage.type.function"},"4":{"name":"entity.name.function"}},"match":"\\b(?:(async)\\s+)?(function)\\s*(\\*)?\\s*([A-Za-z_$][\\w$]*)?"},"functions":{"match":"\\b[A-Za-z_$][\\w$]*(?=\\s*\\()","name":"entity.name.function"},"jsx-attributes":{"captures":{"1":{"name":"entity.other.attribute-name"}},"match":"\\b([a-zA-Z_:][\\w:.-]*)(?=\\s*(?:=|/?>))"},"jsx-boolean-attributes":{"captures":{"1":{"name":"entity.other.attribute-name"}},"match":"\\b([a-zA-Z_:][\\w:.-]*)(?=\\s+(?:[a-zA-Z_:][\\w:.-]*\\s*=|/?>))"},"jsx-closing-tag":{"captures":{"1":{"name":"entity.name.tag"}},"match":"</([A-Za-z][\\w.-]*)\\s*>"},"jsx-expression":{"begin":"\\{","end":"\\}","patterns":[{"include":"#balanced-braces"},{"include":"$self"}]},"jsx-tag":{"begin":"<([A-Za-z][\\w.-]*)","beginCaptures":{"1":{"name":"entity.name.tag"}},"end":"/?>","patterns":[{"include":"#jsx-expression"},{"include":"#strings"},{"include":"#jsx-boolean-attributes"},{"include":"#jsx-attributes"}]},"keywords":{"match":"\\b(?:as|assert|async|await|break|case|catch|class|const|continue|debugger|default|delete|do|else|export|extends|finally|for|from|function|get|if|implements|import|in|instanceof|interface|let|new|of|package|private|protected|public|return|set|static|super|switch|this|throw|try|typeof|var|void|while|with|yield)\\b","name":"keyword.control"},"numbers":{"match":"(?<![\\w$])(?:0[xX][0-9a-fA-F](?:_?[0-9a-fA-F])*n?|0[bB][01](?:_?[01])*n?|0[oO][0-7](?:_?[0-7])*n?|\\d(?:_?\\d)*n|(?:\\d(?:_?\\d)*(?:\\.\\d(?:_?\\d)*)?|\\.\\d(?:_?\\d)*)(?:[eE][+-]?\\d(?:_?\\d)*)?)(?![\\w$])","name":"constant.numeric"},"operators":{"match":"(?:=>|===|!==|==|!=|<=|>=|\\?\\?|\\?\\.|\\+\\+|--|&&|\\|\\||\\*\\*|[+*%&|^!~?:-])","name":"keyword.operator"},"private-fields":{"match":"#[A-Za-z_$][\\w$]*","name":"variable.other.private"},"properties":{"match":"(?<=\\.)[A-Za-z_$][\\w$]*|[A-Za-z_$][\\w$]*(?=\\s*:)","name":"entity.name.property"},"regexp":{"match":"(?<![\\w)$\\]])/(?![/*])(?:\\\\.|\\[(?:\\\\.|[^\\]\\\\])*\\]|[^/\\\\\\r\\n])+/[dgimsuvy]*","name":"string.regexp"},"strings":{"patterns":[{"match":"'(?:\\\\.|[^'\\\\\\r\\n])*'","name":"string.quoted.single"},{"match":"\"(?:\\\\.|[^\"\\\\\\r\\n])*\"","name":"string.quoted.double"}]},"template":{"begin":"`","end":"(?<!\\\\)(?:\\\\\\\\)*`","name":"string.quoted.template","patterns":[{"include":"#template-interpolation"}]},"template-interpolation":{"begin":"\\$\\{","end":"\\}","patterns":[{"include":"#balanced-braces"},{"include":"$self"}]},"variable-declaration":{"captures":{"1":{"name":"storage.type.variable"},"2":{"name":"variable.other.readwrite"}},"match":"\\b(const|let|var)\\s+([A-Za-z_$][\\w$]*)"}},"scopeName":"source.js"},
+"json": {"patterns":[{"match":"\"(?:\\\\.|[^\"\\\\])*\"(?=\\s*:)","name":"entity.name.key"},{"match":"\"(?:\\\\.|[^\"\\\\])*\"(?=\\s*[,}\\]])","name":"string.quoted.double"},{"match":"\\b(?:true|false)\\b","name":"constant.language.boolean"},{"match":"\\bnull\\b","name":"constant.language"},{"match":"(?<![\\w.])-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?\\b","name":"constant.numeric"}],"scopeName":"source.json"},
+};
+
+/*
+Microlighter
+MIT License
+Copyright (c) 2026 Dave Rupert
+https://github.com/davatron5000/microlighter
+*/
+
+const languageAliases = {
+  "1c": "bsl",
+  "1c-query": "sdbl",
+  actionscript: "actionscript-3",
+  adoc: "asciidoc",
+  ahk1: "ahk",
+  as3: "actionscript-3",
+  asm: "assembly",
+  batch: "bat",
+  be: "berry",
+  bison: "yacc",
+  bs: "bikeshed",
+  "c#": "csharp",
+  "c++": "cpp",
+  cdc: "cadence",
+  chpl: "chapel",
+  clj: "clojure",
+  "closure-templates": "soy",
+  cmd: "bat",
+  coffeescript: "coffee",
+  console: "shellsession",
+  cql: "cypher",
+  diff: "git-diff",
+  docker: "dockerfile",
+  elisp: "emacs-lisp",
+  erl: "erlang",
+  f: "fortran-fixed-form",
+  "f#": "fsharp",
+  f03: "fortran-free-form",
+  f08: "fortran-free-form",
+  f18: "fortran-free-form",
+  f77: "fortran-fixed-form",
+  f90: "fortran-free-form",
+  f95: "fortran-free-form",
+  flex: "lex",
+  for: "fortran-fixed-form",
+  fs: "fsharp",
+  fsl: "jssm",
+  ftl: "fluent",
+  gd: "gdscript",
+  gjs: "glimmer-js",
+  golang: "go",
+  gql: "graphql",
+  grm: "gold",
+  gts: "glimmer-ts",
+  hbs: "handlebars",
+  hs: "haskell",
+  idl: "webidl",
+  jade: "pug",
+  jl: "julia",
+  js: "javascript",
+  jsx: "javascript",
+  justfile: "just",
+  lean4: "lean",
+  lisp: "common-lisp",
+  makefile: "make",
+  markup: "html",
+  mbt: "moonbit",
+  mbti: "moonbit",
+  md: "markdown",
+  mediawiki: "wikitext",
+  mmd: "mermaid",
+  nar: "narrat",
+  nf: "nextflow",
+  nu: "nushell",
+  peggy: "pegjs",
+  perl6: "raku",
+  pot: "po",
+  protobuf: "proto",
+  py: "python",
+  ql: "codeql",
+  rb: "ruby",
+  regex: "regexp",
+  "ruby-signature": "rbs",
+  sass: "scss",
+  scad: "openscad",
+  sh: "bash",
+  shader: "shaderlab",
+  shell: "bash",
+  shellscript: "bash",
+  spl: "splunk",
+  styl: "stylus",
+  surql: "surrealql",
+  svg: "html",
+  talon: "talonscript",
+  tres: "gdresource",
+  ts: "typescript",
+  tscn: "gdresource",
+  tsp: "typespec",
+  typ: "typst",
+  vim: "viml",
+  vimscript: "viml",
+  vy: "vyper",
+  wiki: "wikitext",
+  wl: "wolfram",
+  yml: "yaml",
+  zsh: "bash",
+  "文言": "wenyan"
+};
+
+const normalizeLanguage = (language, aliases = {}) =>
+  aliases[language] || languageAliases[language] || language;
+
+const getExternalLanguages = value => {
+  const languages = new Set();
+  const visit = item => {
+    if (Array.isArray(item)) {
+      item.forEach(visit);
+    } else if (item && typeof item === "object") {
+      if (typeof item.include === "string" && !/^[#$]/.test(item.include)) {
+        const scope = item.include.split("#")[0];
+        const match = scope.match(/^(?:source|text)\.([a-z0-9_-]+)/);
+        if (match) languages.add(match[1]);
+      }
+      Object.values(item).forEach(visit);
+    }
+  };
+  visit(value);
+  return languages;
+};
+
+const inlinedGrammars = typeof highlightGrammars !== "undefined" ? highlightGrammars : {};
+
+const getGrammar = language => Promise.resolve(inlinedGrammars[language] || null);
+
+const createGrammarLoader = (importLanguage = getGrammar) => {
+  const loadingLanguages = new Map();
+  const grammars = {
+    languages: {},
+    scopes: new Map()
+  };
+
+  for (const [lang, grammar] of Object.entries(inlinedGrammars)) {
+    if (grammar && grammar.scopeName) {
+      grammars.languages[lang] = grammar;
+      grammars.scopes.set(grammar.scopeName, grammar);
+    }
+  }
+
+  const loadGrammar = language => {
+    if (!loadingLanguages.has(language)) {
+      const grammarModule = importLanguage(language).then(grammar => {
+        if (grammar) {
+          grammars.languages[language] = grammar;
+          grammars.scopes.set(grammar.scopeName, grammar);
+        }
+        return grammar;
+      });
+      loadingLanguages.set(language, grammarModule);
+    }
+
+    return loadingLanguages.get(language);
+  };
+
+  return async languages => {
+    const visited = new Set();
+    let pending = [...new Set(languages)]
+      .filter(language => /^[a-z0-9_-]+$/.test(language));
+
+    while (pending.length) {
+      pending.forEach(language => visited.add(language));
+      const loaded = (await Promise.all(pending.map(loadGrammar))).filter(Boolean);
+      pending = [...new Set(loaded.flatMap(grammar =>
+        grammar.dependencies || [...getExternalLanguages(grammar)]
+      ))].map(language => normalizeLanguage(language)).filter(language => !visited.has(language));
+    }
+
+    return grammars;
+  };
+};
+
+const getLanguageClass = element => [...element.classList]
+  .find(className => className.startsWith("language-") || className.startsWith("lang-"))
+  ?.replace(/^(?:language|lang)-/, "");
+
+const getLanguage = codeBlock => {
+  const pre = codeBlock.parentElement;
+  const language = codeBlock.dataset.language
+    || getLanguageClass(codeBlock)
+    || pre?.dataset.language
+    || (pre ? getLanguageClass(pre) : "")
+    || "";
+
+  return language.toLowerCase();
+};
+
+const loadGrammars = createGrammarLoader();
+const highlights = new Map();
+const noMatch = { indices: [[Infinity, Infinity]] };
+
+const themeCategories = new Set([
+  "anchor", "animation", "at-rule", "attribute-name", "attribute-value",
+  "boolean", "character-entity", "comment", "constant", "decorator",
+  "deleted", "doctype", "entity", "function", "important", "inserted",
+  "interpolation", "key", "keyword", "link", "numeric", "operator",
+  "property", "punctuation", "quote", "raw", "regexp", "section",
+  "selector", "storage", "string", "support", "symbol", "tag", "type",
+  "variable"
+]);
+
+const entityNameAliases = {
+  class: "type", struct: "type", interface: "type", enum: "type",
+  trait: "type", module: "type", namespace: "type", record: "type",
+  alias: "type", method: "function", macro: "function",
+  constructor: "function", command: "function", label: "constant",
+  "goto-label": "constant", filename: "string", field: "property",
+  member: "property"
+};
+
+const getScopeCategory = scope => {
+  const parts = scope.split(".");
+  const [first, second, third] = parts;
+
+  if (first === "markup") {
+    if (["quote", "inserted", "deleted", "raw"].includes(second)) return second;
+    if (second === "heading") return "section";
+    if (second === "code" || second === "inline") return "raw";
+    if (second === "underline" || second === "link") return "link";
+    if (second === "bold" || second === "italic") return "keyword";
+    if (second === "list") return "punctuation";
+  }
+  if (first === "entity" && second === "name") {
+    if (themeCategories.has(third)) return third;
+    return entityNameAliases[third] || "type";
+  }
+  if (first === "entity" && second === "other") {
+    if (third === "attribute-name") return "attribute-name";
+    if (third === "inherited-class") return "type";
+  }
+  if (scope.startsWith("constant.character.entity")) return "character-entity";
+  if (parts.includes("numeric")) return "numeric";
+  if (first === "support") {
+    if (second === "function") return "function";
+    if (second === "constant") return "constant";
+    if (second === "variable") return "variable";
+    if (scope.startsWith("support.type.property-name")) return "property";
+    return "support";
+  }
+  if (parts.includes("attribute-value")) return "attribute-value";
+  if (scope.startsWith("string.other.link")) return "link";
+  if (parts.includes("preprocessor")) return "keyword";
+
+  for (const part of [
+    "doctype", "at-rule", "important", "regexp", "boolean",
+    "symbol", "operator", "attribute-name"
+  ]) {
+    if (parts.includes(part)) return part;
+  }
+
+  if ([
+    "comment", "string", "constant", "storage", "keyword",
+    "variable", "punctuation", "entity", "support"
+  ].includes(first)) return first;
+};
+
+const getCategory = scope => {
+  if (!scope) return;
+  if (!scope.includes(" ")) return getScopeCategory(scope);
+  const tokens = scope.split(/\s+/);
+  for (let i = tokens.length - 1; i >= 0; i--) {
+    const cat = getScopeCategory(tokens[i]);
+    if (cat) return cat;
+  }
+};
+
+const findNode = (textNodes, offset, isEnd) => {
+  let low = 0;
+  let high = textNodes.length - 1;
+  while (low <= high) {
+    const mid = (low + high) >> 1;
+    const item = textNodes[mid];
+    if (isEnd ? (offset > item.start && offset <= item.end) : (offset >= item.start && offset < item.end)) {
+      return [item.node, offset - item.start];
+    }
+    if (offset <= item.start) {
+      high = mid - 1;
+    } else {
+      low = mid + 1;
+    }
+  }
+  const fallback = isEnd ? textNodes.at(-1) : textNodes[0];
+  return [fallback.node, isEnd ? fallback.node.data.length : 0];
+};
+
+const addRange = (textNodes, start, end, scope) => {
+  const category = getCategory(scope);
+  if (!category || start === end) return;
+
+  const [startNode, startOffset] = findNode(textNodes, start, false);
+  const [endNode, endOffset] = findNode(textNodes, end, true);
+
+  const range = new Range();
+  range.setStart(startNode, startOffset);
+  range.setEnd(endNode, endOffset);
+
+  if (!highlights.has(category)) highlights.set(category, new Highlight());
+  highlights.get(category).add(range);
+};
+
+const escapeRegex = value => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+const expandEnd = (pattern, beginMatch) => pattern.replace(/\\(\d+)/g, (reference, index) => {
+  return beginMatch[index] === undefined ? reference : escapeRegex(beginMatch[index]);
+});
+
+const getRules = rule => {
+  if (!rule) return [];
+  if (Array.isArray(rule)) return rule;
+
+  if (rule.match || rule.begin || rule.include) return [rule];
+  return rule.patterns || [];
+};
+
+const compileRegex = (pattern, flags) => {
+  try {
+    return new RegExp(pattern, flags);
+  } catch {
+    return null;
+  }
+};
+
+const highlightAll = async ({
+  root = document,
+  selector = "[data-language], pre.highlight, code.highlight, pre > code",
+  languageAliases
+} = {}) => {
+  const elements = [...root.querySelectorAll(selector)];
+  const codeBlocks = elements.filter(el => {
+    if (el.tagName === "PRE" && el.querySelector(":scope > code")) return false;
+    const language = normalizeLanguage(getLanguage(el), languageAliases);
+    return language && language !== "none";
+  });
+  const languages = codeBlocks.map(codeBlock =>
+    normalizeLanguage(getLanguage(codeBlock), languageAliases)
+  );
+  const grammars = await loadGrammars(languages);
+  const regexes = new Map();
+  let matches = new Map();
+
+  highlights.forEach((ranges, category) => {
+    if (CSS.highlights.get(category) === ranges) CSS.highlights.delete(category);
+    ranges.clear();
+  });
+
+  const exec = (pattern, text, start, end, anchor = 0) => {
+    if (/(?:^|[^\\])(?:\\\\)*\\G/.test(pattern)) {
+      let entry = regexes.get(pattern);
+      if (!entry) {
+        const atPat = pattern
+          .replace(/((?:^|[^\\])(?:\\\\)*)\(\?(?:<!|!)\\G\)/g, "$1(?!)")
+          .replace(/((?:^|[^\\])(?:\\\\)*)\\G/g, "$1");
+        const afterPat = pattern.replace(/((?:^|[^\\])(?:\\\\)*)\\G/g, "$1(?!)");
+        entry = {
+          at: compileRegex(atPat, "dym"),
+          after: compileRegex(afterPat, "dgm")
+        };
+        regexes.set(pattern, entry);
+      }
+      if (start === anchor && entry.at) {
+        entry.at.lastIndex = anchor;
+        const m = entry.at.exec(text);
+        if (m && m.indices[0][0] < end && m.indices[0][1] <= end) return m;
+      }
+      if (entry.after) {
+        const searchStart = start <= anchor ? anchor + 1 : start;
+        if (searchStart < end) {
+          entry.after.lastIndex = searchStart;
+          const m = entry.after.exec(text);
+          if (m && m.indices[0][0] < end && m.indices[0][1] <= end) return m;
+        }
+      }
+      return null;
+    }
+
+    let match = matches.get(pattern);
+
+    if (!match || match.indices[0][0] < start) {
+      if (!regexes.has(pattern)) regexes.set(pattern, compileRegex(pattern, "dgm"));
+      const regex = regexes.get(pattern);
+      if (!regex) {
+        matches.set(pattern, noMatch);
+        return null;
+      }
+      regex.lastIndex = start;
+      match = regex.exec(text) || noMatch;
+      matches.set(pattern, match);
+    }
+
+    return match.indices[0][0] < end && match.indices[0][1] <= end
+      ? match
+      : null;
+  };
+
+  const resolveInclude = (include, grammar, baseGrammar) => {
+    if (include === "$self") return { grammar, rules: grammar.patterns };
+    if (include === "$base") return { grammar: baseGrammar, rules: baseGrammar.patterns };
+
+    if (include[0] === "#") {
+      return { grammar, rules: getRules(grammar.repository?.[include.slice(1)]) };
+    }
+
+    const [scopeName, repositoryName] = include.split("#");
+    const includedGrammar = grammars.scopes.get(scopeName);
+    if (!includedGrammar) return null;
+
+    return {
+      grammar: includedGrammar,
+      rules: repositoryName
+        ? getRules(includedGrammar.repository?.[repositoryName])
+        : includedGrammar.patterns
+    };
+  };
+
+  const expandRules = (rules, grammar, baseGrammar, activeIncludes = new Set()) => {
+    const expanded = [];
+
+    rules.forEach(rule => {
+      if (rule.include) {
+        const includeKey = `${grammar.scopeName}:${rule.include}`;
+        if (activeIncludes.has(includeKey)) return;
+
+        const included = resolveInclude(rule.include, grammar, baseGrammar);
+        if (!included) return;
+
+        const nestedIncludes = new Set(activeIncludes);
+        nestedIncludes.add(includeKey);
+        expanded.push(...expandRules(included.rules, included.grammar, baseGrammar, nestedIncludes));
+        return;
+      }
+
+      if (rule.match || (rule.begin && rule.end)) {
+        expanded.push({ grammar, rule });
+      } else if (rule.patterns) {
+        expanded.push(...expandRules(rule.patterns, grammar, baseGrammar, activeIncludes));
+      }
+    });
+
+    return expanded;
+  };
+
+  const nextRule = (text, contexts, start, end, anchor) => {
+    let winner = null;
+
+    contexts.forEach(context => {
+      const pattern = context.rule.match || context.rule.begin;
+      const match = exec(pattern, text, start, end, anchor);
+      if (!match) return;
+
+      if (!winner || match.indices[0][0] < winner.match.indices[0][0]) {
+        winner = { ...context, match };
+      }
+    });
+
+    return winner;
+  };
+
+  const addCaptures = (text, textNodes, match, captures, grammar, baseGrammar, depth) => {
+    if (!captures) return;
+    Object.entries(captures).forEach(([index, capture]) => {
+      const offsets = match.indices[+index];
+      if (!offsets) return;
+      if (capture.name) addRange(textNodes, ...offsets, capture.name);
+      if (capture.patterns && offsets[0] < offsets[1]) {
+        scanRegion(text, textNodes, capture.patterns, offsets[0], offsets[1], grammar, baseGrammar, null, depth + 1);
+      }
+    });
+  };
+
+  const scanRegion = (text, textNodes, rules, start, end, grammar, baseGrammar = grammar, closing = null, depth = 0) => {
+    if (depth > 64) return { contentEnd: end, end, match: null };
+    const contexts = expandRules(rules, grammar, baseGrammar);
+    let cursor = start;
+
+    while (cursor < end) {
+      const candidate = nextRule(text, contexts, cursor, end, start);
+      const endMatch = closing ? exec(closing.pattern, text, cursor, end, start) : null;
+      const candidateStart = candidate?.match.indices[0][0] ?? Infinity;
+      const endStart = endMatch?.indices[0][0] ?? Infinity;
+
+      if (endMatch && (endStart < candidateStart || (endStart === candidateStart && !closing?.applyEndPatternLast))) {
+        return { contentEnd: endStart, end: endMatch.indices[0][1], match: endMatch };
+      }
+
+      if (!candidate) return { contentEnd: end, end, match: null };
+
+      const { rule, match, grammar: ruleGrammar } = candidate;
+      if (rule.match) {
+        if (rule.name) addRange(textNodes, ...match.indices[0], rule.name);
+        addCaptures(text, textNodes, match, rule.captures, ruleGrammar, baseGrammar, depth);
+        cursor = match.indices[0][1] > cursor ? match.indices[0][1] : cursor + 1;
+        continue;
+      }
+
+      const nested = scanRegion(
+        text,
+        textNodes,
+        rule.patterns || [],
+        match.indices[0][1],
+        end,
+        ruleGrammar,
+        baseGrammar,
+        { pattern: expandEnd(rule.end, match), applyEndPatternLast: rule.applyEndPatternLast },
+        depth + 1
+      );
+
+      if (rule.name) addRange(textNodes, match.indices[0][0], nested.end, rule.name);
+      if (rule.contentName) addRange(textNodes, match.indices[0][1], nested.contentEnd, rule.contentName);
+      addCaptures(text, textNodes, match, rule.beginCaptures || rule.captures, ruleGrammar, baseGrammar, depth);
+      if (nested.match) addCaptures(text, textNodes, nested.match, rule.endCaptures || rule.captures, ruleGrammar, baseGrammar, depth);
+
+      cursor = nested.end > cursor ? nested.end : cursor + 1;
+    }
+
+    return { contentEnd: end, end, match: null };
+  };
+
+  codeBlocks.forEach((codeBlock, index) => {
+    const language = languages[index];
+    if (!language || language === "none") return;
+    const grammar = grammars.languages[language];
+    if (!grammar) return;
+
+    codeBlock.normalize();
+
+    const walker = document.createTreeWalker(codeBlock, NodeFilter.SHOW_TEXT);
+    const textNodes = [];
+    let text = "";
+    let n;
+    while ((n = walker.nextNode())) {
+      if (n.data.length === 0) continue;
+      textNodes.push({
+        node: n,
+        start: text.length,
+        end: text.length + n.data.length,
+      });
+      text += n.data;
+    }
+
+    if (!textNodes.length) return;
+
+    matches = new Map();
+
+    scanRegion(text, textNodes, grammar.patterns, 0, text.length, grammar);
+  });
+
+  highlights.forEach((ranges, category) => {
+    if (ranges.size) CSS.highlights.set(category, ranges);
+  });
+
+  return codeBlocks;
+};
+
+document.addEventListener("syntax-highlight", () => highlightAll());
+highlightAll();
+}
+</script>
 <script>/* Boilerplate: script-ref-hints */
 "use strict";
 {
@@ -3202,7 +3708,7 @@ function mkRefHint(link, ref) {
         class: "ref-hint",
         id: `ref-hint-for-${safeUrl}`,
         "data-for": url,
-        "aria-labelled-by": `ref-hint-for-${safeUrl}`,
+        "aria-label": `Reference details for ${ref.displayText}`,
     },
         mk.ul({},
             dfnTextElements,
