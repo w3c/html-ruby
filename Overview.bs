@@ -1112,7 +1112,7 @@ Text search</h3>
 			to interfere with search.
 			Whether a word or phrase has ruby annotations or not,
 			and regardless of the markup pattern used to insert such annotations,
-			users expect to be able find the base text.
+			users expect to be able to find the base text.
 			Given that users have generally no awareness of the specific markup pattern used,
 			this is the case even when annotations are interleaved between nodes of base text
 			and the query text is not found uninterrupted in the document.
@@ -1221,7 +1221,7 @@ Copy &amp; Pasting</h3>
 		<li>
 			Users generally expect to be able to copy what they can select.
 			If they specifically select either base text or annotation text,
-			that is would be typically expected to be found in the clipboard
+			that would be typically expected to be found in the clipboard
 			after a copy operation.
 			In other words, simply discarding all annotations unconditionally
 			in all plain-text copy &amp; paste operations
